@@ -1,0 +1,1030 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<base target="_blank">
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Moodulart | Sistema</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#14161A; --text:#3A3F47; --muted:#5F6672;
+    --greige:#FFF1E8; --crema:#FFFFFF; --linea:#E8EAEE; --fondo:#fff; --acc:#F26A2E;
+    --error:#9b2c2c; --ok:#2f6b4f;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--fondo);color:var(--text);font-family:'Montserrat',system-ui,Arial,sans-serif;font-size:16px;line-height:1.5}
+  .oculto{display:none!important}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 16px}
+  svg.logo{display:block;color:var(--ink)}
+
+  /* ingreso y cambio de clave */
+  .centro{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:32px 16px}
+  .caja{width:100%;max-width:400px}
+  .caja .logo{width:132px;height:auto;margin:0 auto 28px}
+  h1{font-size:24px;line-height:1.25;color:var(--ink);margin:0 0 6px;font-weight:700;text-align:center}
+  .sub{margin:0 0 24px;color:var(--muted);text-align:center;font-size:15px}
+  label{display:block;font-size:13px;font-weight:600;color:var(--ink);margin:14px 0 6px}
+  input,select{width:100%;font:inherit;color:var(--ink);background:#fff;border:1px solid #cfc7bd;border-radius:10px;padding:12px 14px;min-height:46px}
+  input:focus,select:focus,button:focus-visible,a:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+  .campo{position:relative}
+  .ver{position:absolute;right:6px;top:50%;transform:translateY(-50%);border:0;background:none;color:var(--muted);font:inherit;font-size:13px;font-weight:600;padding:8px 10px;cursor:pointer;min-height:36px}
+  .btn{font:inherit;font-weight:600;border-radius:10px;border:1px solid var(--acc);background:var(--acc);color:#14161A;padding:12px 18px;min-height:46px;cursor:pointer}
+  .btn:hover{background:#E4570F;border-color:#E4570F}
+  .btn.sec{background:#fff;color:var(--ink);border-color:#D5D9E0}
+  .btn.sec:hover{background:var(--greige);border-color:var(--acc)}
+  .btn.chico{padding:7px 12px;min-height:36px;font-size:13px}
+  .btn[disabled]{opacity:.5;cursor:default}
+  .btn.ancho{width:100%;margin-top:22px}
+  .msg{min-height:22px;margin:14px 0 0;font-size:14px;text-align:center}
+  .msg.error{color:var(--error)} .msg.ok{color:var(--ok)}
+  .pie-ingreso{margin-top:26px;padding-top:18px;border-top:1px solid var(--linea);font-size:13px;color:var(--muted);text-align:center}
+
+  /* aplicacion con menu lateral fijo */
+  .app{display:flex;min-height:100vh}
+  .lateral{width:250px;flex:0 0 250px;background:var(--crema);border-right:1px solid var(--linea);display:flex;flex-direction:column;padding:20px 14px;position:sticky;top:0;height:100vh;overflow-y:auto}
+  .lat-top{display:flex;align-items:center;justify-content:space-between;padding:0 6px 14px}
+  .lateral .logo{width:76px;height:auto}
+  .menu-btn{display:none}
+  .quien{padding:0 6px 16px;border-bottom:1px solid var(--linea);margin-bottom:14px}
+  .quien b{display:block;color:var(--ink);font-size:15px}
+  .chip{display:inline-block;font-size:12px;font-weight:600;padding:2px 10px;border-radius:99px;background:var(--greige);color:var(--ink)}
+  .chip.off{background:#eee;color:var(--muted)}
+  .chip.pend{background:var(--crema);border:1px solid var(--greige)}
+  #nav-modulos{display:flex;flex-direction:column;gap:4px}
+  .nav-item{font:inherit;font-size:14px;font-weight:600;text-align:left;border:0;background:none;color:var(--text);padding:11px 12px;border-radius:10px;cursor:pointer;min-height:42px;width:100%}
+  .nav-item:hover{background:var(--greige)}
+  .nav-item[aria-current="page"]{background:color-mix(in srgb,var(--mc,#F26A2E) 14%,#fff);color:var(--ink)}
+  .nav-item.sec{font-weight:500;color:var(--muted)}
+  .nav-item.sec:hover{color:var(--ink)}
+  .lat-pie{margin-top:auto;padding-top:16px;border-top:1px solid var(--linea);display:flex;flex-direction:column;gap:4px}
+  .vista-como{padding:0 6px 10px}
+  .vista-como select{margin-top:4px;min-height:38px;padding:8px 10px;font-size:13px}
+  .contenido{flex:1;min-width:0;padding:32px 28px 56px;max-width:1120px}
+  .contenido h2{font-size:24px;color:var(--ink);margin:0 0 4px}
+  .contenido .lead{margin:0 0 22px;color:var(--muted)}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
+  .card{display:flex;flex-direction:column;gap:8px;background:var(--crema);border:1px solid var(--linea);border-radius:14px;padding:20px;text-decoration:none;color:inherit;min-height:150px}
+  a.card:hover{border-color:var(--ink)}
+  .card h3{margin:0;font-size:17px;color:var(--ink);line-height:1.3}
+  .card p{margin:0;font-size:14px;color:var(--muted);flex:1}
+  .card .ir{font-size:13px;font-weight:700;color:var(--ink)}
+  .card.pronto{opacity:.6;cursor:default}
+  .tag-roles{font-size:12px;color:var(--muted)}
+  .vacio{padding:28px;border:1px dashed #cfc7bd;border-radius:14px;color:var(--muted);text-align:center;grid-column:1/-1}
+  @media (max-width:800px){
+    .app{flex-direction:column}
+    .lateral{position:static;width:100%;height:auto;flex:none;padding:12px 16px;border-right:0;border-bottom:1px solid var(--linea);overflow:visible}
+    .lat-top{padding-bottom:0}
+    .menu-btn{display:inline-block}
+    .lateral .quien,.lateral #nav-modulos,.lateral .lat-pie{display:none}
+    .lateral.abierto .quien{display:block;margin-top:14px}
+    .lateral.abierto #nav-modulos,.lateral.abierto .lat-pie{display:flex}
+    .lateral.abierto .lat-pie{margin-top:12px}
+    .contenido{padding:22px 16px 48px}
+  }
+
+  /* usuarios */
+  .barra{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+  .lista{display:grid;gap:10px}
+  .fila{display:grid;grid-template-columns:1.4fr 1fr 1fr auto;gap:12px;align-items:center;border:1px solid var(--linea);border-radius:12px;padding:14px 16px;background:#fff}
+  .fila b{color:var(--ink)} .fila small{color:var(--muted);display:block}
+  .fila .btns{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+  .nuevo{background:var(--crema);border:1px solid var(--linea);border-radius:14px;padding:18px;margin-bottom:18px}
+  .nuevo .cols{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  @media (max-width:720px){
+    .fila{grid-template-columns:1fr}.fila .btns{justify-content:flex-start}
+    .nuevo .cols{grid-template-columns:1fr}
+  }
+
+  /* ventana */
+  .velo{position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;padding:16px;z-index:10}
+  .modal{background:#fff;border-radius:16px;padding:24px;max-width:420px;width:100%}
+  .modal h3{margin:0 0 8px;color:var(--ink);font-size:19px}
+  .modal p{margin:0 0 14px;color:var(--text);font-size:15px}
+  .temporal{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:24px;letter-spacing:.06em;text-align:center;background:var(--crema);border:1px solid var(--greige);border-radius:10px;padding:14px;color:var(--ink);user-select:all;word-break:break-all}
+  .modal .btns{display:flex;gap:8px;justify-content:flex-end;margin-top:18px;flex-wrap:wrap}
+.nav-item.mod{display:flex;align-items:center;gap:10px}
+  .nav-item.mod::before{content:'';flex:none;width:10px;height:10px;border-radius:3px;background:var(--mc,#F26A2E)}
+  .card{border-top:3px solid var(--mc,#F26A2E);box-shadow:0 1px 2px rgba(20,22,26,.04),0 6px 18px rgba(20,22,26,.05)}
+  .lateral{background:#fff}
+  .nuevo,.temporal{background:#FAFAFB}
+  body::after{content:'';position:fixed;left:0;right:0;top:0;height:5px;background:linear-gradient(90deg,#F26A2E,#2F7DE1,#19A974,#F5B301);z-index:30}
+  /* proyectos */
+  .contenido.ancha{max-width:none}
+  .pestanas{display:flex;gap:6px;margin:0 0 16px;flex-wrap:wrap}
+  .pestanas button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+  .tablero{display:flex;gap:12px;overflow-x:auto;padding-bottom:14px;align-items:stretch}
+  .columna{flex:0 0 244px;background:#FAFAFB;border:1px solid var(--linea);border-top:4px solid var(--mc);border-radius:12px;padding:10px;display:flex;flex-direction:column;gap:8px;min-height:220px}
+  .columna.sobre{background:var(--greige)}
+  .columna h3{margin:0;font-size:13px;color:var(--ink);line-height:1.35;display:flex;justify-content:space-between;gap:8px}
+  .columna h3 span{color:var(--muted);font-weight:600}
+  .proy{font:inherit;text-align:left;background:#fff;border:1px solid var(--linea);border-radius:10px;padding:12px;cursor:pointer;display:flex;flex-direction:column;gap:6px;color:var(--text);box-shadow:0 1px 2px rgba(20,22,26,.05)}
+  .proy:hover{border-color:var(--ink)}
+  .proy b{color:var(--ink);font-size:14px;line-height:1.3}
+  .proy small{font-size:12px;color:var(--muted);line-height:1.4}
+  .avance{height:6px;border-radius:99px;background:var(--linea);overflow:hidden}
+  .avance i{display:block;height:100%;background:#19A974}
+  .alerta{display:inline-block;font-size:12px;font-weight:700;color:#9b2c2c;background:#FDECEC;border-radius:99px;padding:1px 9px;align-self:flex-start}
+  .panelito{border:1px solid var(--linea);border-radius:14px;padding:18px;margin-bottom:16px;background:#fff}
+  .panelito h3{margin:0 0 12px;font-size:16px;color:var(--ink)}
+  .paso{display:grid;grid-template-columns:30px 1fr 150px 150px auto;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--linea)}
+  .paso input[type=checkbox]{width:22px;height:22px;min-height:0;padding:0;accent-color:#19A974;cursor:pointer}
+  .paso .t{font-size:14px;color:var(--ink);line-height:1.4}
+  .paso .t small{display:block;color:var(--muted);font-size:12px}
+  .paso.hecho .t{color:var(--muted);text-decoration:line-through}
+  .paso.hecho .t small{text-decoration:none;display:block}
+  .paso input[type=date],.paso select{min-height:38px;padding:6px 8px;font-size:13px}
+  .paso.vencido input[type=date]{border-color:#9b2c2c;color:#9b2c2c}
+  .dos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .linea{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+  .linea input{flex:1;min-width:200px;width:auto}
+  textarea{width:100%;font:inherit;font-size:14px;color:var(--ink);border:1px solid #cfc7bd;border-radius:10px;padding:10px 12px;resize:vertical}
+  .coment{border-top:1px solid var(--linea);padding:10px 0;font-size:14px;white-space:pre-wrap;overflow-wrap:anywhere}
+  .coment small{display:block;color:var(--muted);font-size:12px}
+  .fecha-fila{font:inherit;display:grid;grid-template-columns:110px 1fr;gap:12px;text-align:left;background:#fff;border:1px solid var(--linea);border-radius:10px;padding:12px 14px;cursor:pointer;color:var(--text);width:100%;margin-bottom:8px;font-size:14px}
+  .fecha-fila.vencido{border-left:4px solid #9b2c2c}
+  .fecha-fila b{color:var(--ink);display:block}
+  @media (max-width:800px){
+    .tablero{flex-direction:column;overflow:visible}
+    .columna{flex:none;min-height:0}.columna.vacia{display:none}
+    .paso{grid-template-columns:30px 1fr 1fr}
+    .paso .t{grid-column:2 / -1}
+    .paso input[type=date]{grid-column:2}
+    .dos{grid-template-columns:1fr}
+  }
+  .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:16px}
+  .kpi{border:1px solid var(--linea);border-top:4px solid var(--mc);border-radius:12px;padding:14px 16px}
+  .kpi span{display:block;font-size:12px;font-weight:600;color:var(--muted)}
+  .kpi b{display:block;font-size:22px;color:var(--ink);font-variant-numeric:tabular-nums}
+  .aviso-fila,.conteo{font:inherit;font-size:14px;display:flex;justify-content:space-between;gap:12px;width:100%;text-align:left;background:#fff;border:0;border-top:1px solid var(--linea);padding:11px 4px;color:var(--ink);cursor:pointer}
+  .aviso-fila{justify-content:flex-start}
+  .aviso-fila::before{content:'';flex:none;width:8px;height:8px;border-radius:50%;background:var(--acc);margin-top:7px}
+  .aviso-fila:hover,.conteo:hover{background:var(--greige)}
+  .tarea{display:flex;gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--linea)}
+  .tarea input{flex:none;width:22px;height:22px;min-height:0;padding:0;accent-color:#19A974}
+  .tarea .t{flex:1;min-width:0;font-size:14px;color:var(--ink);overflow-wrap:anywhere}
+  .tarea .t small{display:block;font-size:12px;color:var(--muted)}
+  .tarea.vencido .t small{color:#9b2c2c;font-weight:600}
+  .tarea.hecho .t{color:var(--muted);text-decoration:line-through}
+  .nueva-tarea{margin:10px 0}
+  .nueva-tarea input[type=date],.nueva-tarea select{flex:1 1 140px;width:auto;min-width:0}
+  .nueva-tarea input:not([type=date]){flex:1 1 100%}
+  .panelito .grid .proy{width:100%}
+  .dos>.panelito{min-width:0}
+  .cliente{max-width:680px;margin:0 auto;padding:32px 16px 56px}
+  .cliente svg.logo{margin:0 0 20px}
+  .cliente h2{margin:0 0 4px;color:var(--ink);font-size:24px}
+  .hito{display:flex;gap:14px;padding:12px 0;border-top:1px solid var(--linea);color:var(--muted)}
+  .hito:first-child{border-top:0}
+  .hito i{flex:none;width:28px;height:28px;border-radius:50%;border:2px solid var(--linea);display:flex;align-items:center;justify-content:center;font-style:normal;font-size:12px;font-weight:700}
+  .hito b{display:block;color:var(--ink);font-size:15px}.hito small{font-size:13px}
+  .hito.listo i{background:#19A974;border-color:#19A974;color:#fff}
+  .hito.actual i{background:var(--acc);border-color:var(--acc);color:#14161A}
+</style>
+</head>
+<body>
+
+<!-- ============ INGRESO ============ -->
+<section id="v-login" class="centro oculto">
+  <form class="caja" id="f-login" autocomplete="on">
+    <svg class="logo" role="img" aria-label="Moodulart" viewBox="600 590 1900 1640" xmlns="http://www.w3.org/2000/svg"><g transform="translate(0,3000) scale(0.1,-0.1)" fill="currentColor" stroke="none"><path d="M9426 23855 c-4 -14 -18 -50 -31 -80 -14 -29 -25 -56 -25 -59 0 -3 -11 -29 -24 -58 -14 -30 -34 -76 -45 -104 -11 -29 -29 -71 -40 -95 -30 -65 -291 -678 -291 -683 0 -3 -13 -33 -29 -68 -16 -35 -46 -103 -66 -153 -20 -49 -43 -103 -50 -120 -8 -16 -62 -142 -120 -280 -58 -137 -112 -263 -120 -280 -7 -16 -37 -86 -65 -155 -29 -69 -60 -143 -70 -165 -10 -22 -50 -116 -90 -210 -40 -93 -80 -188 -90 -210 -10 -22 -41 -96 -70 -165 -28 -69 -58 -138 -65 -155 -8 -16 -62 -142 -120 -280 -58 -137 -112 -263 -120 -280 -7 -16 -25 -59 -40 -95 -15 -36 -35 -83 -45 -105 -10 -22 -62 -143 -115 -270 -54 -126 -106 -248 -116 -271 -10 -22 -27 -63 -38 -91 -19 -48 -35 -85 -87 -201 -13 -29 -24 -54 -24 -57 0 -4 -257 -610 -285 -670 -7 -16 -25 -59 -40 -95 -15 -36 -33 -78 -40 -95 -8 -16 -62 -142 -120 -280 -58 -137 -112 -263 -119 -280 -8 -16 -26 -59 -41 -95 -15 -36 -33 -78 -40 -95 -8 -16 -39 -91 -71 -165 -31 -74 -64 -153 -74 -175 -10 -22 -62 -143 -115 -270 -54 -126 -105 -248 -115 -270 -10 -22 -30 -69 -45 -105 -15 -36 -40 -93 -56 -128 l-29 -63 0 -2350 0 -2349 2378 0 2377 0 19 48 c27 65 224 530 240 567 8 17 26 59 41 95 15 36 35 83 45 105 10 22 41 96 70 165 29 69 60 143 70 165 10 22 30 69 45 105 15 36 35 83 45 105 10 22 30 69 45 105 15 36 35 83 45 105 10 22 41 96 70 165 29 69 60 143 70 165 10 22 30 69 45 105 15 36 35 83 45 105 10 22 30 69 45 105 32 77 46 110 73 170 11 25 41 97 67 160 26 63 55 133 65 155 10 22 30 69 45 105 15 36 35 83 45 105 10 22 30 69 45 105 15 36 33 79 40 95 8 17 39 91 71 165 31 74 66 158 79 185 12 28 44 103 71 169 l49 119 3 -1872 2 -1871 2346 2 2346 3 29 70 c16 39 36 84 43 100 8 17 26 59 41 95 15 36 33 79 40 95 8 17 39 91 71 165 31 74 64 153 74 175 10 22 30 69 45 105 15 36 35 83 45 105 10 22 30 69 45 105 15 36 33 79 40 95 8 17 39 91 71 165 31 74 64 153 74 175 10 22 62 144 115 270 54 127 105 248 115 270 10 22 30 69 45 105 15 36 35 84 46 106 10 23 39 93 65 155 25 63 57 136 69 164 13 27 87 201 165 385 78 184 150 353 160 375 10 22 34 81 55 130 20 50 47 113 59 140 12 28 36 81 52 120 l29 70 3 -1873 2 -1872 2370 0 c1585 0 2370 3 2370 10 0 8 181 441 220 525 13 29 63 147 105 250 20 50 45 108 55 130 10 22 41 96 70 165 29 69 60 143 70 165 10 22 46 108 80 190 34 83 70 168 80 190 10 22 35 81 55 130 21 50 45 108 55 130 10 22 41 96 70 165 29 69 60 143 70 165 10 22 44 103 75 180 32 77 62 144 66 149 9 10 13 4888 5 4897 -2 2 -1058 3 -2345 1 l-2341 -2 -19 -43 c-10 -23 -31 -71 -46 -107 -15 -36 -33 -78 -41 -95 -7 -16 -58 -136 -113 -265 l-100 -235 -1 1967 0 1968 -22 5 c-13 3 -1071 4 -2353 3 l-2330 -3 -27 -55 c-15 -30 -75 -167 -133 -305 -59 -137 -124 -293 -147 -345 -22 -52 -47 -110 -54 -127 -8 -18 -20 -48 -28 -65 -8 -18 -78 -184 -156 -368 -78 -184 -150 -353 -160 -375 -10 -22 -61 -143 -115 -270 -53 -126 -101 -234 -106 -239 -5 -6 -9 753 -9 1852 l0 1862 -2309 0 -2309 0 -6 -25z"/><path d="M15357 10743 c-4 -3 -7 -278 -7 -611 l0 -604 -56 51 c-292 267 -852 189 -1113 -155 -115 -152 -170 -312 -178 -519 -6 -152 6 -243 48 -370 43 -129 101 -225 198 -327 172 -182 373 -259 635 -245 176 9 324 72 424 181 l41 45 3 -87 3 -87 278 -3 277 -2 0 1370 0 1370 -273 0 c-151 0 -277 -3 -280 -7z m-283 -1498 c85 -18 138 -48 200 -114 58 -63 93 -136 105 -222 22 -159 -37 -308 -152 -384 -188 -125 -404 -103 -552 56 -206 223 -90 600 205 665 74 17 112 16 194 -1z"/><path d="M18695 10738 c-3 -7 -4 -623 -3 -1368 l3 -1355 278 -3 277 -2 0 1370 0 1370 -275 0 c-211 0 -277 -3 -280 -12z"/><path d="M23777 10223 c-4 -3 -7 -125 -7 -270 l0 -263 -90 0 -90 0 0 -225 0 -225 90 0 90 0 2 -612 3 -613 278 -3 277 -2 0 615 0 615 165 0 165 0 0 225 0 225 -165 0 -165 0 0 270 0 270 -273 0 c-151 0 -277 -3 -280 -7z"/><path d="M10197 9724 c-470 -73 -787 -425 -787 -874 0 -330 181 -629 468 -774 319 -161 770 -151 1078 25 345 197 507 629 382 1019 -46 145 -122 264 -231 366 -215 200 -565 292 -910 238z m381 -498 c81 -38 171 -131 203 -213 19 -47 23 -77 23 -163 0 -86 -4 -116 -23 -163 -32 -82 -121 -175 -203 -213 -58 -27 -72 -29 -183 -29 -116 0 -123 1 -187 33 -84 41 -167 128 -199 209 -19 47 -23 77 -23 163 0 134 22 195 102 281 92 100 169 130 322 126 91 -2 114 -7 168 -31z"/><path d="M12487 9724 c-470 -73 -787 -425 -787 -874 0 -330 181 -629 468 -774 319 -161 770 -151 1078 25 345 197 507 629 382 1019 -46 145 -122 264 -231 366 -215 200 -565 292 -910 238z m381 -498 c81 -38 171 -131 203 -213 19 -47 23 -77 23 -163 0 -86 -4 -116 -23 -163 -32 -82 -121 -175 -203 -213 -58 -27 -72 -29 -183 -29 -116 0 -123 1 -187 33 -84 41 -167 128 -199 209 -19 47 -23 77 -23 163 0 134 22 195 102 281 92 100 169 130 322 126 91 -2 114 -7 168 -31z"/><path d="M20364 9729 c-348 -58 -598 -313 -676 -689 -26 -126 -21 -337 11 -450 66 -229 231 -435 433 -540 104 -55 207 -80 353 -87 208 -9 354 39 470 156 l60 61 5 -83 5 -82 278 -3 277 -2 0 840 0 840 -277 -2 -278 -3 -3 -78 -3 -78 -55 50 c-69 64 -196 126 -296 146 -82 16 -221 18 -304 4z m367 -483 c223 -48 349 -229 318 -456 -31 -220 -237 -375 -453 -342 -175 28 -299 135 -341 297 -60 232 74 451 305 501 73 16 93 16 171 0z"/><path d="M7124 9715 c-86 -19 -178 -68 -245 -132 l-58 -55 -3 78 -3 79 -277 3 -278 2 0 -840 0 -840 278 2 277 3 5 500 c6 519 7 531 51 616 24 48 89 103 138 117 134 41 259 -12 312 -131 l24 -52 5 -525 5 -525 278 -3 277 -2 0 457 c0 485 5 550 47 640 63 135 214 191 342 127 56 -28 99 -82 123 -154 8 -24 14 -194 17 -550 l6 -515 278 -3 278 -2 -4 617 c-4 679 -2 661 -68 799 -92 194 -305 304 -586 304 -171 -1 -328 -61 -449 -173 -38 -36 -76 -76 -83 -91 -8 -14 -17 -26 -20 -26 -3 0 -17 20 -30 45 -34 64 -129 151 -204 186 -121 56 -295 74 -433 44z"/><path d="M22993 9715 c-109 -24 -211 -92 -294 -198 l-38 -48 -3 108 -3 108 -277 3 -278 2 0 -840 0 -840 278 2 277 3 6 435 c4 290 10 450 18 479 35 129 107 223 209 273 62 31 73 33 167 32 82 0 112 -5 168 -26 37 -14 69 -22 72 -18 8 14 35 504 28 511 -31 28 -226 37 -330 14z"/><path d="M16432 9103 c4 -649 3 -637 71 -773 38 -78 155 -199 240 -249 126 -74 336 -121 544 -121 210 0 365 31 513 102 110 53 239 177 288 279 66 137 67 142 67 774 l0 570 -277 3 -278 2 0 -493 c0 -539 -3 -573 -58 -651 -15 -21 -51 -53 -81 -69 -46 -26 -68 -32 -140 -35 -102 -5 -152 7 -217 51 -36 23 -57 48 -79 91 l-30 60 -5 520 -5 521 -278 3 -278 2 3 -587z"/></g></svg>
+    <h1>Entra a tu sistema</h1>
+    <p class="sub">Usa el usuario y la clave que te dieron.</p>
+    <label for="l-usuario">Usuario</label>
+    <input id="l-usuario" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" required>
+    <label for="l-clave">Clave</label>
+    <div class="campo">
+      <input id="l-clave" name="password" type="password" autocomplete="current-password" required>
+      <button type="button" class="ver" data-ver="l-clave" aria-label="Mostrar u ocultar la clave">Ver</button>
+    </div>
+    <button class="btn ancho" id="b-entrar" type="submit">Entrar</button>
+    <p class="msg" id="m-login" role="alert" aria-live="polite"></p>
+    <p class="pie-ingreso">¿Olvidaste tu clave? Pídele a quien administra el sistema que la restablezca.</p>
+  </form>
+</section>
+
+<!-- ============ CAMBIO DE CLAVE ============ -->
+<section id="v-clave" class="centro oculto">
+  <form class="caja" id="f-clave" autocomplete="off">
+    <svg class="logo" role="img" aria-label="Moodulart" viewBox="600 590 1900 1640" xmlns="http://www.w3.org/2000/svg"><g transform="translate(0,3000) scale(0.1,-0.1)" fill="currentColor" stroke="none"><path d="M9426 23855 c-4 -14 -18 -50 -31 -80 -14 -29 -25 -56 -25 -59 0 -3 -11 -29 -24 -58 -14 -30 -34 -76 -45 -104 -11 -29 -29 -71 -40 -95 -30 -65 -291 -678 -291 -683 0 -3 -13 -33 -29 -68 -16 -35 -46 -103 -66 -153 -20 -49 -43 -103 -50 -120 -8 -16 -62 -142 -120 -280 -58 -137 -112 -263 -120 -280 -7 -16 -37 -86 -65 -155 -29 -69 -60 -143 -70 -165 -10 -22 -50 -116 -90 -210 -40 -93 -80 -188 -90 -210 -10 -22 -41 -96 -70 -165 -28 -69 -58 -138 -65 -155 -8 -16 -62 -142 -120 -280 -58 -137 -112 -263 -120 -280 -7 -16 -25 -59 -40 -95 -15 -36 -35 -83 -45 -105 -10 -22 -62 -143 -115 -270 -54 -126 -106 -248 -116 -271 -10 -22 -27 -63 -38 -91 -19 -48 -35 -85 -87 -201 -13 -29 -24 -54 -24 -57 0 -4 -257 -610 -285 -670 -7 -16 -25 -59 -40 -95 -15 -36 -33 -78 -40 -95 -8 -16 -62 -142 -120 -280 -58 -137 -112 -263 -119 -280 -8 -16 -26 -59 -41 -95 -15 -36 -33 -78 -40 -95 -8 -16 -39 -91 -71 -165 -31 -74 -64 -153 -74 -175 -10 -22 -62 -143 -115 -270 -54 -126 -105 -248 -115 -270 -10 -22 -30 -69 -45 -105 -15 -36 -40 -93 -56 -128 l-29 -63 0 -2350 0 -2349 2378 0 2377 0 19 48 c27 65 224 530 240 567 8 17 26 59 41 95 15 36 35 83 45 105 10 22 41 96 70 165 29 69 60 143 70 165 10 22 30 69 45 105 15 36 35 83 45 105 10 22 30 69 45 105 15 36 35 83 45 105 10 22 41 96 70 165 29 69 60 143 70 165 10 22 30 69 45 105 15 36 35 83 45 105 10 22 30 69 45 105 32 77 46 110 73 170 11 25 41 97 67 160 26 63 55 133 65 155 10 22 30 69 45 105 15 36 35 83 45 105 10 22 30 69 45 105 15 36 33 79 40 95 8 17 39 91 71 165 31 74 66 158 79 185 12 28 44 103 71 169 l49 119 3 -1872 2 -1871 2346 2 2346 3 29 70 c16 39 36 84 43 100 8 17 26 59 41 95 15 36 33 79 40 95 8 17 39 91 71 165 31 74 64 153 74 175 10 22 30 69 45 105 15 36 35 83 45 105 10 22 30 69 45 105 15 36 33 79 40 95 8 17 39 91 71 165 31 74 64 153 74 175 10 22 62 144 115 270 54 127 105 248 115 270 10 22 30 69 45 105 15 36 35 84 46 106 10 23 39 93 65 155 25 63 57 136 69 164 13 27 87 201 165 385 78 184 150 353 160 375 10 22 34 81 55 130 20 50 47 113 59 140 12 28 36 81 52 120 l29 70 3 -1873 2 -1872 2370 0 c1585 0 2370 3 2370 10 0 8 181 441 220 525 13 29 63 147 105 250 20 50 45 108 55 130 10 22 41 96 70 165 29 69 60 143 70 165 10 22 46 108 80 190 34 83 70 168 80 190 10 22 35 81 55 130 21 50 45 108 55 130 10 22 41 96 70 165 29 69 60 143 70 165 10 22 44 103 75 180 32 77 62 144 66 149 9 10 13 4888 5 4897 -2 2 -1058 3 -2345 1 l-2341 -2 -19 -43 c-10 -23 -31 -71 -46 -107 -15 -36 -33 -78 -41 -95 -7 -16 -58 -136 -113 -265 l-100 -235 -1 1967 0 1968 -22 5 c-13 3 -1071 4 -2353 3 l-2330 -3 -27 -55 c-15 -30 -75 -167 -133 -305 -59 -137 -124 -293 -147 -345 -22 -52 -47 -110 -54 -127 -8 -18 -20 -48 -28 -65 -8 -18 -78 -184 -156 -368 -78 -184 -150 -353 -160 -375 -10 -22 -61 -143 -115 -270 -53 -126 -101 -234 -106 -239 -5 -6 -9 753 -9 1852 l0 1862 -2309 0 -2309 0 -6 -25z"/><path d="M15357 10743 c-4 -3 -7 -278 -7 -611 l0 -604 -56 51 c-292 267 -852 189 -1113 -155 -115 -152 -170 -312 -178 -519 -6 -152 6 -243 48 -370 43 -129 101 -225 198 -327 172 -182 373 -259 635 -245 176 9 324 72 424 181 l41 45 3 -87 3 -87 278 -3 277 -2 0 1370 0 1370 -273 0 c-151 0 -277 -3 -280 -7z m-283 -1498 c85 -18 138 -48 200 -114 58 -63 93 -136 105 -222 22 -159 -37 -308 -152 -384 -188 -125 -404 -103 -552 56 -206 223 -90 600 205 665 74 17 112 16 194 -1z"/><path d="M18695 10738 c-3 -7 -4 -623 -3 -1368 l3 -1355 278 -3 277 -2 0 1370 0 1370 -275 0 c-211 0 -277 -3 -280 -12z"/><path d="M23777 10223 c-4 -3 -7 -125 -7 -270 l0 -263 -90 0 -90 0 0 -225 0 -225 90 0 90 0 2 -612 3 -613 278 -3 277 -2 0 615 0 615 165 0 165 0 0 225 0 225 -165 0 -165 0 0 270 0 270 -273 0 c-151 0 -277 -3 -280 -7z"/><path d="M10197 9724 c-470 -73 -787 -425 -787 -874 0 -330 181 -629 468 -774 319 -161 770 -151 1078 25 345 197 507 629 382 1019 -46 145 -122 264 -231 366 -215 200 -565 292 -910 238z m381 -498 c81 -38 171 -131 203 -213 19 -47 23 -77 23 -163 0 -86 -4 -116 -23 -163 -32 -82 -121 -175 -203 -213 -58 -27 -72 -29 -183 -29 -116 0 -123 1 -187 33 -84 41 -167 128 -199 209 -19 47 -23 77 -23 163 0 134 22 195 102 281 92 100 169 130 322 126 91 -2 114 -7 168 -31z"/><path d="M12487 9724 c-470 -73 -787 -425 -787 -874 0 -330 181 -629 468 -774 319 -161 770 -151 1078 25 345 197 507 629 382 1019 -46 145 -122 264 -231 366 -215 200 -565 292 -910 238z m381 -498 c81 -38 171 -131 203 -213 19 -47 23 -77 23 -163 0 -86 -4 -116 -23 -163 -32 -82 -121 -175 -203 -213 -58 -27 -72 -29 -183 -29 -116 0 -123 1 -187 33 -84 41 -167 128 -199 209 -19 47 -23 77 -23 163 0 134 22 195 102 281 92 100 169 130 322 126 91 -2 114 -7 168 -31z"/><path d="M20364 9729 c-348 -58 -598 -313 -676 -689 -26 -126 -21 -337 11 -450 66 -229 231 -435 433 -540 104 -55 207 -80 353 -87 208 -9 354 39 470 156 l60 61 5 -83 5 -82 278 -3 277 -2 0 840 0 840 -277 -2 -278 -3 -3 -78 -3 -78 -55 50 c-69 64 -196 126 -296 146 -82 16 -221 18 -304 4z m367 -483 c223 -48 349 -229 318 -456 -31 -220 -237 -375 -453 -342 -175 28 -299 135 -341 297 -60 232 74 451 305 501 73 16 93 16 171 0z"/><path d="M7124 9715 c-86 -19 -178 -68 -245 -132 l-58 -55 -3 78 -3 79 -277 3 -278 2 0 -840 0 -840 278 2 277 3 5 500 c6 519 7 531 51 616 24 48 89 103 138 117 134 41 259 -12 312 -131 l24 -52 5 -525 5 -525 278 -3 277 -2 0 457 c0 485 5 550 47 640 63 135 214 191 342 127 56 -28 99 -82 123 -154 8 -24 14 -194 17 -550 l6 -515 278 -3 278 -2 -4 617 c-4 679 -2 661 -68 799 -92 194 -305 304 -586 304 -171 -1 -328 -61 -449 -173 -38 -36 -76 -76 -83 -91 -8 -14 -17 -26 -20 -26 -3 0 -17 20 -30 45 -34 64 -129 151 -204 186 -121 56 -295 74 -433 44z"/><path d="M22993 9715 c-109 -24 -211 -92 -294 -198 l-38 -48 -3 108 -3 108 -277 3 -278 2 0 -840 0 -840 278 2 277 3 6 435 c4 290 10 450 18 479 35 129 107 223 209 273 62 31 73 33 167 32 82 0 112 -5 168 -26 37 -14 69 -22 72 -18 8 14 35 504 28 511 -31 28 -226 37 -330 14z"/><path d="M16432 9103 c4 -649 3 -637 71 -773 38 -78 155 -199 240 -249 126 -74 336 -121 544 -121 210 0 365 31 513 102 110 53 239 177 288 279 66 137 67 142 67 774 l0 570 -277 3 -278 2 0 -493 c0 -539 -3 -573 -58 -651 -15 -21 -51 -53 -81 -69 -46 -26 -68 -32 -140 -35 -102 -5 -152 7 -217 51 -36 23 -57 48 -79 91 l-30 60 -5 520 -5 521 -278 3 -278 2 3 -587z"/></g></svg>
+    <h1 id="t-clave">Cambia tu clave</h1>
+    <p class="sub" id="s-clave">Es tu primera vez: elige una clave propia para seguir.</p>
+    <label for="c-actual">Clave actual</label>
+    <div class="campo"><input id="c-actual" type="password" autocomplete="current-password" required>
+      <button type="button" class="ver" data-ver="c-actual" aria-label="Mostrar u ocultar">Ver</button></div>
+    <label for="c-nueva">Clave nueva</label>
+    <div class="campo"><input id="c-nueva" type="password" autocomplete="new-password" required>
+      <button type="button" class="ver" data-ver="c-nueva" aria-label="Mostrar u ocultar">Ver</button></div>
+    <label for="c-repite">Repite la clave nueva</label>
+    <input id="c-repite" type="password" autocomplete="new-password" required>
+    <p class="sub" style="margin:10px 0 0;text-align:left;font-size:13px">Mínimo 8 caracteres, con letras y números.</p>
+    <button class="btn ancho" id="b-clave" type="submit">Guardar clave</button>
+    <button class="btn sec ancho" id="b-clave-cancel" type="button" style="margin-top:10px">Volver</button>
+    <p class="msg" id="m-clave" role="alert" aria-live="polite"></p>
+  </form>
+</section>
+
+<main id="v-cliente" class="cliente oculto"></main>
+
+<!-- ============ APLICACION ============ -->
+<div id="v-app" class="app oculto">
+  <aside class="lateral" id="lateral">
+    <div class="lat-top">
+      <svg class="logo" role="img" aria-label="Moodulart" viewBox="600 590 1900 1640" xmlns="http://www.w3.org/2000/svg"><g transform="translate(0,3000) scale(0.1,-0.1)" fill="currentColor" stroke="none"><path d="M9426 23855 c-4 -14 -18 -50 -31 -80 -14 -29 -25 -56 -25 -59 0 -3 -11 -29 -24 -58 -14 -30 -34 -76 -45 -104 -11 -29 -29 -71 -40 -95 -30 -65 -291 -678 -291 -683 0 -3 -13 -33 -29 -68 -16 -35 -46 -103 -66 -153 -20 -49 -43 -103 -50 -120 -8 -16 -62 -142 -120 -280 -58 -137 -112 -263 -120 -280 -7 -16 -37 -86 -65 -155 -29 -69 -60 -143 -70 -165 -10 -22 -50 -116 -90 -210 -40 -93 -80 -188 -90 -210 -10 -22 -41 -96 -70 -165 -28 -69 -58 -138 -65 -155 -8 -16 -62 -142 -120 -280 -58 -137 -112 -263 -120 -280 -7 -16 -25 -59 -40 -95 -15 -36 -35 -83 -45 -105 -10 -22 -62 -143 -115 -270 -54 -126 -106 -248 -116 -271 -10 -22 -27 -63 -38 -91 -19 -48 -35 -85 -87 -201 -13 -29 -24 -54 -24 -57 0 -4 -257 -610 -285 -670 -7 -16 -25 -59 -40 -95 -15 -36 -33 -78 -40 -95 -8 -16 -62 -142 -120 -280 -58 -137 -112 -263 -119 -280 -8 -16 -26 -59 -41 -95 -15 -36 -33 -78 -40 -95 -8 -16 -39 -91 -71 -165 -31 -74 -64 -153 -74 -175 -10 -22 -62 -143 -115 -270 -54 -126 -105 -248 -115 -270 -10 -22 -30 -69 -45 -105 -15 -36 -40 -93 -56 -128 l-29 -63 0 -2350 0 -2349 2378 0 2377 0 19 48 c27 65 224 530 240 567 8 17 26 59 41 95 15 36 35 83 45 105 10 22 41 96 70 165 29 69 60 143 70 165 10 22 30 69 45 105 15 36 35 83 45 105 10 22 30 69 45 105 15 36 35 83 45 105 10 22 41 96 70 165 29 69 60 143 70 165 10 22 30 69 45 105 15 36 35 83 45 105 10 22 30 69 45 105 32 77 46 110 73 170 11 25 41 97 67 160 26 63 55 133 65 155 10 22 30 69 45 105 15 36 35 83 45 105 10 22 30 69 45 105 15 36 33 79 40 95 8 17 39 91 71 165 31 74 66 158 79 185 12 28 44 103 71 169 l49 119 3 -1872 2 -1871 2346 2 2346 3 29 70 c16 39 36 84 43 100 8 17 26 59 41 95 15 36 33 79 40 95 8 17 39 91 71 165 31 74 64 153 74 175 10 22 30 69 45 105 15 36 35 83 45 105 10 22 30 69 45 105 15 36 33 79 40 95 8 17 39 91 71 165 31 74 64 153 74 175 10 22 62 144 115 270 54 127 105 248 115 270 10 22 30 69 45 105 15 36 35 84 46 106 10 23 39 93 65 155 25 63 57 136 69 164 13 27 87 201 165 385 78 184 150 353 160 375 10 22 34 81 55 130 20 50 47 113 59 140 12 28 36 81 52 120 l29 70 3 -1873 2 -1872 2370 0 c1585 0 2370 3 2370 10 0 8 181 441 220 525 13 29 63 147 105 250 20 50 45 108 55 130 10 22 41 96 70 165 29 69 60 143 70 165 10 22 46 108 80 190 34 83 70 168 80 190 10 22 35 81 55 130 21 50 45 108 55 130 10 22 41 96 70 165 29 69 60 143 70 165 10 22 44 103 75 180 32 77 62 144 66 149 9 10 13 4888 5 4897 -2 2 -1058 3 -2345 1 l-2341 -2 -19 -43 c-10 -23 -31 -71 -46 -107 -15 -36 -33 -78 -41 -95 -7 -16 -58 -136 -113 -265 l-100 -235 -1 1967 0 1968 -22 5 c-13 3 -1071 4 -2353 3 l-2330 -3 -27 -55 c-15 -30 -75 -167 -133 -305 -59 -137 -124 -293 -147 -345 -22 -52 -47 -110 -54 -127 -8 -18 -20 -48 -28 -65 -8 -18 -78 -184 -156 -368 -78 -184 -150 -353 -160 -375 -10 -22 -61 -143 -115 -270 -53 -126 -101 -234 -106 -239 -5 -6 -9 753 -9 1852 l0 1862 -2309 0 -2309 0 -6 -25z"/><path d="M15357 10743 c-4 -3 -7 -278 -7 -611 l0 -604 -56 51 c-292 267 -852 189 -1113 -155 -115 -152 -170 -312 -178 -519 -6 -152 6 -243 48 -370 43 -129 101 -225 198 -327 172 -182 373 -259 635 -245 176 9 324 72 424 181 l41 45 3 -87 3 -87 278 -3 277 -2 0 1370 0 1370 -273 0 c-151 0 -277 -3 -280 -7z m-283 -1498 c85 -18 138 -48 200 -114 58 -63 93 -136 105 -222 22 -159 -37 -308 -152 -384 -188 -125 -404 -103 -552 56 -206 223 -90 600 205 665 74 17 112 16 194 -1z"/><path d="M18695 10738 c-3 -7 -4 -623 -3 -1368 l3 -1355 278 -3 277 -2 0 1370 0 1370 -275 0 c-211 0 -277 -3 -280 -12z"/><path d="M23777 10223 c-4 -3 -7 -125 -7 -270 l0 -263 -90 0 -90 0 0 -225 0 -225 90 0 90 0 2 -612 3 -613 278 -3 277 -2 0 615 0 615 165 0 165 0 0 225 0 225 -165 0 -165 0 0 270 0 270 -273 0 c-151 0 -277 -3 -280 -7z"/><path d="M10197 9724 c-470 -73 -787 -425 -787 -874 0 -330 181 -629 468 -774 319 -161 770 -151 1078 25 345 197 507 629 382 1019 -46 145 -122 264 -231 366 -215 200 -565 292 -910 238z m381 -498 c81 -38 171 -131 203 -213 19 -47 23 -77 23 -163 0 -86 -4 -116 -23 -163 -32 -82 -121 -175 -203 -213 -58 -27 -72 -29 -183 -29 -116 0 -123 1 -187 33 -84 41 -167 128 -199 209 -19 47 -23 77 -23 163 0 134 22 195 102 281 92 100 169 130 322 126 91 -2 114 -7 168 -31z"/><path d="M12487 9724 c-470 -73 -787 -425 -787 -874 0 -330 181 -629 468 -774 319 -161 770 -151 1078 25 345 197 507 629 382 1019 -46 145 -122 264 -231 366 -215 200 -565 292 -910 238z m381 -498 c81 -38 171 -131 203 -213 19 -47 23 -77 23 -163 0 -86 -4 -116 -23 -163 -32 -82 -121 -175 -203 -213 -58 -27 -72 -29 -183 -29 -116 0 -123 1 -187 33 -84 41 -167 128 -199 209 -19 47 -23 77 -23 163 0 134 22 195 102 281 92 100 169 130 322 126 91 -2 114 -7 168 -31z"/><path d="M20364 9729 c-348 -58 -598 -313 -676 -689 -26 -126 -21 -337 11 -450 66 -229 231 -435 433 -540 104 -55 207 -80 353 -87 208 -9 354 39 470 156 l60 61 5 -83 5 -82 278 -3 277 -2 0 840 0 840 -277 -2 -278 -3 -3 -78 -3 -78 -55 50 c-69 64 -196 126 -296 146 -82 16 -221 18 -304 4z m367 -483 c223 -48 349 -229 318 -456 -31 -220 -237 -375 -453 -342 -175 28 -299 135 -341 297 -60 232 74 451 305 501 73 16 93 16 171 0z"/><path d="M7124 9715 c-86 -19 -178 -68 -245 -132 l-58 -55 -3 78 -3 79 -277 3 -278 2 0 -840 0 -840 278 2 277 3 5 500 c6 519 7 531 51 616 24 48 89 103 138 117 134 41 259 -12 312 -131 l24 -52 5 -525 5 -525 278 -3 277 -2 0 457 c0 485 5 550 47 640 63 135 214 191 342 127 56 -28 99 -82 123 -154 8 -24 14 -194 17 -550 l6 -515 278 -3 278 -2 -4 617 c-4 679 -2 661 -68 799 -92 194 -305 304 -586 304 -171 -1 -328 -61 -449 -173 -38 -36 -76 -76 -83 -91 -8 -14 -17 -26 -20 -26 -3 0 -17 20 -30 45 -34 64 -129 151 -204 186 -121 56 -295 74 -433 44z"/><path d="M22993 9715 c-109 -24 -211 -92 -294 -198 l-38 -48 -3 108 -3 108 -277 3 -278 2 0 -840 0 -840 278 2 277 3 6 435 c4 290 10 450 18 479 35 129 107 223 209 273 62 31 73 33 167 32 82 0 112 -5 168 -26 37 -14 69 -22 72 -18 8 14 35 504 28 511 -31 28 -226 37 -330 14z"/><path d="M16432 9103 c4 -649 3 -637 71 -773 38 -78 155 -199 240 -249 126 -74 336 -121 544 -121 210 0 365 31 513 102 110 53 239 177 288 279 66 137 67 142 67 774 l0 570 -277 3 -278 2 0 -493 c0 -539 -3 -573 -58 -651 -15 -21 -51 -53 -81 -69 -46 -26 -68 -32 -140 -35 -102 -5 -152 7 -217 51 -36 23 -57 48 -79 91 l-30 60 -5 520 -5 521 -278 3 -278 2 3 -587z"/></g></svg>
+      <button class="btn sec chico menu-btn" id="b-menu" type="button" aria-expanded="false" aria-controls="lateral">Menú</button>
+    </div>
+    <div class="quien"><b id="q-nombre"></b><span class="chip" id="q-rol"></span></div>
+    <nav id="nav-modulos" aria-label="Módulos"></nav>
+    <div class="lat-pie">
+      <div class="vista-como oculto" id="vista">
+        <label for="s-vista" style="margin:0;font-size:12px">Ver el sistema como</label>
+        <select id="s-vista"><option value="todo">Administración (todo)</option><option value="dueno">Dueño</option><option value="instalador">Instalador</option></select>
+      </div>
+      <button class="nav-item oculto" id="b-accesos" type="button">Usuarios y contraseñas</button>
+      <button class="nav-item sec" id="b-cambiar" type="button">Cambiar clave</button>
+      <button class="nav-item sec" id="b-salir" type="button">Salir</button>
+    </div>
+  </aside>
+  <main class="contenido">
+    <section id="p-modulo">
+      <h2 id="h-modulo"></h2>
+      <p class="lead" id="h-lead"></p>
+      <div class="grid" id="grid"></div>
+    </section>
+    <section id="p-proyectos" class="oculto" aria-live="polite">
+      <div id="pr"></div>
+      <p class="msg" id="m-proyectos" role="alert"></p>
+    </section>
+    <section id="p-usuarios" class="oculto">
+      <div class="barra">
+        <div><h2>Usuarios y contraseñas</h2>
+          <p class="lead" style="margin:0">Aquí restableces claves, activas o desactivas accesos y creas usuarios.</p></div>
+        <button class="btn" id="b-nuevo" type="button">+ Nuevo usuario</button>
+      </div>
+      <form class="nuevo oculto" id="f-nuevo" autocomplete="off">
+        <div class="cols">
+          <div><label for="n-nombre">Nombre</label><input id="n-nombre" required></div>
+          <div><label for="n-usuario">Usuario (para entrar)</label><input id="n-usuario" autocapitalize="none" spellcheck="false" required></div>
+          <div><label for="n-rol">Perfil</label>
+            <select id="n-rol"><option value="instalador">Instalador</option><option value="dueno">Dueño</option><option value="desarrolladora">Desarrolladora</option></select></div>
+        </div>
+        <div style="display:flex;gap:8px;margin-top:16px;flex-wrap:wrap">
+          <button class="btn" type="submit">Crear y ver clave temporal</button>
+          <button class="btn sec" type="button" id="b-nuevo-cancel">Cancelar</button>
+        </div>
+        <p class="msg" id="m-nuevo" role="alert" aria-live="polite" style="text-align:left"></p>
+      </form>
+      <div class="lista" id="lista"></div>
+      <p class="msg" id="m-usuarios" role="alert" aria-live="polite"></p>
+    </section>
+  </main>
+</div>
+
+<div id="velo" class="velo oculto" role="dialog" aria-modal="true"><div class="modal" id="modal"></div></div>
+
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var MODULO_INICIAL = '';
+  var SIN_CLAVES = false;
+  var PANEL_CLIENTE = '';
+  var token = '', perfil = null, menu = [], vistaComo = 'todo', moduloActual = '', enAccesos = false, autoAbrir = false;
+  var ROLNOM = { desarrolladora: 'Desarrolladora', dueno: 'Dueño', instalador: 'Instalador' };
+
+  /* ---------- puente con el servidor ---------- */
+  var SERVIDOR = 'https://script.google.com/macros/s/AKfycbzhF6E1qx22FSrD4MIl_42vgy80tse0Pa0QHMeLekkzrz-8ovcCXICABpcLUkedEaBK/exec';
+  var EN_GOOGLE = !!(window.google && google.script && google.script.run);
+  if (!EN_GOOGLE) {   // puerta propia: el modulo y la llave del cliente vienen en la direccion
+    var q = new URLSearchParams(location.search);
+    PANEL_CLIENTE = (q.get('c') || '').replace(/[^A-Za-z0-9]/g, '').substring(0, 60);
+    MODULO_INICIAL = (q.get('m') || '').toLowerCase().replace(/[^a-z0-9-]/g, '').substring(0, 30);
+  }
+  function api(fn) {
+    var args = Array.prototype.slice.call(arguments, 1);
+    if (EN_GOOGLE) return new Promise(function (ok, mal) {
+      google.script.run.withSuccessHandler(ok).withFailureHandler(function (e) { mal(e); })[fn].apply(null, args);
+    });
+    // Sin cookies de Google (credentials omit): por eso no importa cuantas cuentas tenga abiertas quien entra.
+    return fetch(SERVIDOR, { method: 'POST', credentials: 'omit', redirect: 'follow', referrerPolicy: 'no-referrer',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ fn: fn, args: args }) })
+      .then(function (x) { return x.json(); })
+      .then(function (j) { if (!j.listo) throw new Error('servidor'); return j.r; });
+  }
+  function guardarToken(t) { token = t || ''; try { if (t) localStorage.setItem('mdl', t); else { localStorage.removeItem('mdl'); sessionStorage.removeItem('mdl'); } } catch (e) {} }
+  function leerToken() { try { return localStorage.getItem('mdl') || sessionStorage.getItem('mdl') || ''; } catch (e) { return ''; } }
+
+  function mostrar(id) {
+    ['v-login', 'v-clave', 'v-app', 'v-cliente'].forEach(function (v) { $(v).classList.toggle('oculto', v !== id); });
+    window.scrollTo(0, 0);
+  }
+  function aviso(id, txt, tipo) { var m = $(id); m.textContent = txt || ''; m.className = 'msg' + (tipo ? ' ' + tipo : ''); }
+  function sinPermiso() {
+    var v = $('v-login'); v.innerHTML = ''; v.appendChild(el('p', 'sub', 'Este sistema todavía es privado. Entra con la cuenta de Google que lo publicó.')); mostrar('v-login');
+  }
+  function expirada() {
+    if (SIN_CLAVES) return sinPermiso();
+    guardarToken(''); perfil = null; mostrar('v-login');
+    aviso('m-login', 'Tu sesión terminó. Entra de nuevo.', 'error');
+  }
+  function fallo(idMsg) { return function () { aviso(idMsg, 'No pude conectar. Revisa tu internet e inténtalo otra vez.', 'error'); }; }
+  function limpiarCampos() { ['l-clave', 'c-actual', 'c-nueva', 'c-repite'].forEach(function (i) { $(i).value = ''; }); }
+
+  /* ---------- ver / ocultar clave ---------- */
+  Array.prototype.forEach.call(document.querySelectorAll('.ver'), function (b) {
+    b.addEventListener('click', function () {
+      var i = $(b.getAttribute('data-ver')); var ver = i.type === 'password';
+      i.type = ver ? 'text' : 'password'; b.textContent = ver ? 'Ocultar' : 'Ver';
+    });
+  });
+
+  /* ---------- ingreso ---------- */
+  $('f-login').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var b = $('b-entrar'); b.disabled = true; aviso('m-login', 'Entrando…');
+    api('apiLogin', $('l-usuario').value, $('l-clave').value).then(function (r) {
+      b.disabled = false;
+      if (!r.ok) { aviso('m-login', r.error, 'error'); $('l-clave').value = ''; return; }
+      aviso('m-login', ''); $('l-clave').value = '';
+      guardarToken(r.token); perfil = r.perfil; autoAbrir = true; entrar();
+    }, function () { b.disabled = false; fallo('m-login')(); });
+  });
+
+  function entrar() {
+    if (perfil.debeCambiar) { abrirCambioClave(true); return; }
+    api('apiSesion', token).then(function (r) {
+      if (!r.ok) return expirada();
+      perfil = r.perfil; menu = r.menu; pintarApp();
+    }, expirada);
+  }
+
+  /* ---------- cambio de clave ---------- */
+  var obligatorio = false;
+  function abrirCambioClave(oblig) {
+    obligatorio = !!oblig; limpiarCampos(); aviso('m-clave', '');
+    $('t-clave').textContent = oblig ? 'Elige tu clave' : 'Cambia tu clave';
+    $('s-clave').textContent = oblig ? 'Es tu primera vez (o te restablecieron la clave): elige una propia para seguir.' : 'Escribe tu clave actual y la nueva.';
+    $('b-clave-cancel').classList.toggle('oculto', !!oblig);
+    mostrar('v-clave');
+  }
+  $('f-clave').addEventListener('submit', function (e) {
+    e.preventDefault();
+    if ($('c-nueva').value !== $('c-repite').value) return aviso('m-clave', 'Las dos claves nuevas no coinciden.', 'error');
+    var b = $('b-clave'); b.disabled = true;
+    api('apiCambiarClave', token, $('c-actual').value, $('c-nueva').value).then(function (r) {
+      b.disabled = false;
+      if (r.error === 'sesion') return expirada();
+      if (!r.ok) return aviso('m-clave', r.error, 'error');
+      limpiarCampos(); guardarToken(r.token); perfil = r.perfil; autoAbrir = true; entrar();
+    }, function () { b.disabled = false; fallo('m-clave')(); });
+  });
+  $('b-clave-cancel').addEventListener('click', function () { limpiarCampos(); mostrar('v-app'); });
+  $('b-cambiar').addEventListener('click', function () { abrirCambioClave(false); });
+
+  $('b-salir').addEventListener('click', function () {
+    api('apiSalir', token).then(function () {}, function () {});
+    guardarToken(''); perfil = null; menu = []; limpiarCampos(); aviso('m-login', ''); mostrar('v-login');
+  });
+
+  /* ---------- menu lateral y modulos ---------- */
+  function el(tag, cls, txt) { var n = document.createElement(tag); if (cls) n.className = cls; if (txt != null) n.textContent = txt; return n; }
+  function seguro(url) { return /^https:\/\//i.test(url) ? url : ''; }
+  function nombreRol(r) { return r.indexOf('u:') === 0 ? r.substring(2) + ' (usuario)' : (ROLNOM[r] || r); }
+
+  function pintarApp() {
+    mostrar('v-app'); vistaComo = 'todo'; moduloActual = MODULO_INICIAL; MODULO_INICIAL = ''; $('s-vista').value = 'todo';
+    $('q-nombre').textContent = perfil.nombre; $('q-rol').textContent = perfil.rolNombre;
+    $('vista').classList.toggle('oculto', !perfil.esAdmin);
+    $('b-accesos').classList.toggle('oculto', !perfil.esAdmin || SIN_CLAVES);
+    $('b-cambiar').classList.toggle('oculto', SIN_CLAVES); $('b-salir').classList.toggle('oculto', SIN_CLAVES);
+    irA('');
+  }
+  function verSeccion(s) {
+    enAccesos = (s === 'usuarios');
+    $('p-modulo').classList.toggle('oculto', s !== 'modulo');
+    $('p-proyectos').classList.toggle('oculto', s !== 'proyectos');
+    $('p-usuarios').classList.toggle('oculto', !enAccesos);
+    document.querySelector('.contenido').classList.toggle('ancha', s === 'proyectos');
+  }
+  function cerrarMenu() { $('lateral').classList.remove('abierto'); $('b-menu').setAttribute('aria-expanded', 'false'); }
+  $('b-menu').addEventListener('click', function () {
+    var ab = $('lateral').classList.toggle('abierto'); $('b-menu').setAttribute('aria-expanded', ab ? 'true' : 'false');
+  });
+
+  // Lo que se ve: la persona ve su menu; desarrolladora y dueno pueden "ver como" otro perfil.
+  function menuVisible() {
+    if (!perfil.esAdmin || vistaComo === 'todo') return menu;
+    var out = [];
+    menu.forEach(function (m) {
+      var vs = m.vistas.filter(function (v) { return v.roles.indexOf(vistaComo) >= 0; });
+      if (vs.length || m.nativo === 'todos' || (m.nativo && vistaComo === 'dueno')) out.push({ id: m.id, nombre: m.nombre, descripcion: m.descripcion, color: m.color, nativo: m.nativo, vistas: vs });
+    });
+    return out;
+  }
+  function irA(id) {
+    verSeccion('modulo');
+    var m = menuVisible();
+    var sel = m.filter(function (x) { return x.id === id; })[0] || m.filter(function (x) { return x.id === moduloActual; })[0] || m[0];
+    moduloActual = sel ? sel.id : '';
+    pintarNav(m); cerrarMenu(); window.scrollTo(0, 0);
+    turno++;
+    if (sel && sel.nativo) { verSeccion('proyectos'); abrirNativo(sel.id); } else pintarModulo(sel);
+  }
+  function pintarNav(m) {
+    var n = $('nav-modulos'); n.innerHTML = '';
+    m.forEach(function (x) {
+      var b = el('button', 'nav-item mod', x.nombre); b.type = 'button'; b.style.setProperty('--mc', x.color || '#F26A2E');
+      if (!enAccesos && x.id === moduloActual) b.setAttribute('aria-current', 'page');
+      b.addEventListener('click', function () { irA(x.id); });
+      n.appendChild(b);
+    });
+    if (enAccesos) $('b-accesos').setAttribute('aria-current', 'page'); else $('b-accesos').removeAttribute('aria-current');
+  }
+  function pintarModulo(m) {
+    var g = $('grid'); g.innerHTML = '';
+    if (!m) {
+      $('h-modulo').textContent = 'Hola, ' + perfil.nombre; $('h-lead').textContent = '';
+      g.appendChild(el('div', 'vacio', 'Todavía no tienes nada asignado. Pídele a quien administra el sistema que te lo active.')); return;
+    }
+    $('h-modulo').textContent = m.nombre; $('h-lead').textContent = m.descripcion;
+    if (!m.vistas.length) { g.appendChild(el('div', 'vacio', 'Este módulo lo estamos desarrollando. ' + m.descripcion)); return; }
+    // Quien no administra y tiene una sola vista entra directo a ella: sin paso intermedio.
+    var activas = m.vistas.filter(function (v) { return v.estado === 'activo' && seguro(v.url); });
+    if (autoAbrir && !perfil.esAdmin && activas.length === 1) {
+      try { window.open(seguro(activas[0].url), '_top'); } catch (e) {}
+    }
+    autoAbrir = false;
+    m.vistas.forEach(function (v) {
+      var activo = v.estado === 'activo' && seguro(v.url);
+      var c = el(activo ? 'a' : 'div', 'card' + (activo ? '' : ' pronto')); c.style.setProperty('--mc', m.color || '#F26A2E');
+      // Las paginas de Claude no abren desde una pestaña nueva lanzada por este sistema: se abren en esta misma pestaña (traen su columna de modulos para volver). El resto abre en pestaña nueva.
+      if (activo) { c.href = seguro(v.url); c.target = /^https:\/\/claude\.ai\//i.test(v.url) ? '_top' : '_blank'; c.rel = 'noopener noreferrer'; }
+      c.appendChild(el('h3', '', v.titulo));
+      c.appendChild(el('p', '', v.descripcion));
+      c.appendChild(el('span', 'ir', activo ? (/asana\.com/i.test(v.url) ? 'Abrir en Asana →' : 'Abrir →') : 'Próximamente'));
+      if (perfil.esAdmin && vistaComo === 'todo') c.appendChild(el('span', 'tag-roles', 'Lo ven: ' + v.roles.map(nombreRol).join(', ')));
+      g.appendChild(c);
+    });
+  }
+  $('s-vista').addEventListener('change', function () { vistaComo = $('s-vista').value; irA(moduloActual); });
+  $('b-accesos').addEventListener('click', function () { abrirUsuarios(); cerrarMenu(); });
+
+  /* ---------- proyectos (tablero de ejecucion) ---------- */
+  var turno = 0, tablero = null, detalle = null, pestana = 'tablero', verHechos = false;
+  var COLORES = ['#F26A2E', '#2F7DE1', '#7C5CE0', '#F5B301', '#19A974', '#E4570F', '#2F7DE1', '#19A974', '#7C5CE0'];
+
+  function fechaCorta(f) {
+    var p = /^(\d{4})-(\d\d)-(\d\d)/.exec(f || '');
+    return p ? Number(p[3]) + ' ' + ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'][p[2] - 1] : '';
+  }
+  function boton(txt, cls, fn) { var b = el('button', cls, txt); b.type = 'button'; b.addEventListener('click', fn); return b; }
+  function pedir(args, listo, alFallar) {
+    aviso('m-proyectos', '');
+    var mio = turno;
+    api.apply(null, [args[0], token].concat(args.slice(1))).then(function (r) {
+      if (mio !== turno) return;   // ya se cambio de modulo: esta respuesta llego tarde
+      if (r.error === 'sesion') return expirada();
+      if (!r.ok) { aviso('m-proyectos', r.error, 'error'); if (alFallar) alFallar(); return; }
+      listo(r);
+    }, function () { fallo('m-proyectos')(); if (alFallar) alFallar(); });
+  }
+  function cargando(t) { var c = $('pr'); c.innerHTML = ''; c.appendChild(el('p', 'lead', t)); }
+
+  function abrirProyectos() {
+    aviso('m-proyectos', ''); detalle = null;
+    cargando('Cargando tus proyectos…');
+    pedir(['apiTablero'], function (r) { tablero = r; pintarTablero(); }, function () { $('pr').innerHTML = ''; });
+  }
+
+  function pintarTablero() {
+    var c = $('pr'); c.innerHTML = ''; detalle = null;
+    var barra = el('div', 'barra'), tit = el('div');
+    tit.appendChild(el('h2', '', tablero.esAdmin ? 'Proyectos' : 'Mis trabajos'));
+    var n = tablero.proyectos.length;
+    tit.appendChild(el('p', 'lead', n + (n === 1 ? ' proyecto en marcha.' : ' proyectos en marcha.')));
+    tit.lastChild.style.margin = '0'; barra.appendChild(tit);
+    if (tablero.esAdmin) barra.appendChild(boton('+ Nuevo proyecto', 'btn', nuevoProyecto));
+    c.appendChild(barra);
+    if (!n) { c.appendChild(el('div', 'vacio', tablero.esAdmin ? 'Todavía no hay proyectos. Crea el primero o trae los de Asana desde la hoja.' : 'No tienes pasos asignados por ahora.')); return; }
+    var ps = el('div', 'pestanas');
+    [['tablero', 'Tablero por etapas'], ['fechas', 'Por fecha']].forEach(function (x) {
+      var b = boton(x[1], 'btn sec chico', function () { pestana = x[0]; pintarTablero(); });
+      b.setAttribute('aria-pressed', pestana === x[0] ? 'true' : 'false'); ps.appendChild(b);
+    });
+    c.appendChild(ps);
+    if (pestana === 'fechas') return pintarFechas(c);
+    var t = el('div', 'tablero');
+    tablero.etapas.forEach(function (nombre, i) {
+      var etapa = i + 1, mios = tablero.proyectos.filter(function (p) { return p.etapa === etapa; });
+      var col = el('div', 'columna' + (mios.length ? '' : ' vacia')); col.style.setProperty('--mc', COLORES[i % COLORES.length]);
+      var h = el('h3', '', etapa + '. ' + nombre); h.appendChild(el('span', '', String(mios.length))); col.appendChild(h);
+      mios.forEach(function (p) {
+        var b = boton('', 'proy', function () { abrirProyecto(p.id); });
+        b.appendChild(el('b', '', p.nombre));
+        var av = el('div', 'avance'), i2 = el('i'); i2.style.width = (p.total ? Math.round(p.hechos * 100 / p.total) : 0) + '%'; av.appendChild(i2); b.appendChild(av);
+        b.appendChild(el('small', '', p.hechos + ' de ' + p.total + ' pasos'));
+        if (p.siguiente) b.appendChild(el('small', '', 'Sigue: ' + p.siguiente.texto + (p.siguiente.fecha ? ' (' + fechaCorta(p.siguiente.fecha) + ')' : '')));
+        if (p.vencidos) b.appendChild(el('span', 'alerta', p.vencidos + (p.vencidos === 1 ? ' paso atrasado' : ' pasos atrasados')));
+        if (tablero.esAdmin) {
+          b.draggable = true;
+          b.addEventListener('dragstart', function (e) { e.dataTransfer.setData('text/plain', p.id); });
+        }
+        col.appendChild(b);
+      });
+      if (tablero.esAdmin) {
+        col.addEventListener('dragover', function (e) { e.preventDefault(); col.classList.add('sobre'); });
+        col.addEventListener('dragleave', function () { col.classList.remove('sobre'); });
+        col.addEventListener('drop', function (e) {
+          e.preventDefault(); col.classList.remove('sobre');
+          var id = e.dataTransfer.getData('text/plain');
+          var p = tablero.proyectos.filter(function (x) { return x.id === id; })[0];
+          if (!p || p.etapa === etapa) return;
+          pedir(['apiProyectoEditar', id, { etapa: etapa }], function () { p.etapa = etapa; pintarTablero(); });
+        });
+      }
+      t.appendChild(col);
+    });
+    c.appendChild(t);
+  }
+
+  function pintarFechas(c) {
+    if (!tablero.pendientes.length) { c.appendChild(el('div', 'vacio', 'Ningún paso pendiente tiene fecha todavía. Ábrelos y ponle fecha a cada uno.')); return; }
+    tablero.pendientes.forEach(function (x) {
+      var b = boton('', 'fecha-fila' + (x.fecha < tablero.hoy ? ' vencido' : ''), function () { abrirProyecto(x.proyectoId); });
+      b.appendChild(el('b', '', fechaCorta(x.fecha) + (x.fecha === tablero.hoy ? ' · hoy' : x.fecha < tablero.hoy ? ' · atrasado' : '')));
+      var d = el('span'); d.appendChild(el('b', '', x.proyecto)); d.appendChild(document.createTextNode(x.texto)); b.appendChild(d);
+      c.appendChild(b);
+    });
+  }
+
+  function nuevoProyecto() {
+    var i = el('input'); i.placeholder = 'Ejemplo: Cocina | Nombre del cliente'; i.setAttribute('aria-label', 'Nombre del proyecto');
+    ventana('Nuevo proyecto', 'Nace en la etapa 1 con los pasos de la plantilla.', i,
+      [{ txt: 'Cancelar', sec: true }, { txt: 'Crear', cierra: false, fn: function (x) {
+        if (!i.value.trim()) { i.focus(); return; }
+        x.disabled = true; var nombre = i.value; cerrar(); cargando('Creando el proyecto…');
+        pedir(['apiProyectoNuevo', nombre], function (r) { detalle = r; pintarProyecto(); }, abrirProyectos);
+      } }]);
+    i.focus();
+  }
+
+  function abrirProyecto(id) {
+    cargando('Abriendo el proyecto…'); window.scrollTo(0, 0); verHechos = false;
+    pedir(['apiProyecto', id], function (r) { detalle = r; pintarProyecto(); }, abrirProyectos);
+  }
+  function aplicar(r) { detalle = r; pintarProyecto(); }
+  function guardar(args) { pedir(args, aplicar, function () { pintarProyecto(); }); }
+
+  function pintarProyecto() {
+    var c = $('pr'); c.innerHTML = ''; if (!detalle) return;
+    var p = detalle.proyecto, admin = detalle.esAdmin, pasos = detalle.pasos;
+    c.appendChild(boton('← Volver al tablero', 'btn sec chico', abrirProyectos));
+    var h = el('h2', '', p.nombre); h.style.marginTop = '16px'; c.appendChild(h);
+    var hechos = pasos.filter(function (s) { return s.hecho; }).length;
+    c.appendChild(el('p', 'lead', hechos + ' de ' + pasos.length + (admin ? ' pasos listos.' : ' de tus pasos listos.')));
+
+    if (admin) {
+      var arriba = el('div', 'panelito'), fila = el('div', 'linea');
+      var s = el('select'); s.setAttribute('aria-label', 'Etapa'); s.style.width = 'auto';
+      detalle.etapas.forEach(function (n, i) { var o = el('option', '', (i + 1) + '. ' + n); o.value = i + 1; s.appendChild(o); });
+      s.value = p.etapa; s.addEventListener('change', function () { guardar(['apiProyectoEditar', p.id, { etapa: Number(s.value) }]); });
+      fila.appendChild(s);
+      arriba.appendChild(fila); c.appendChild(arriba);
+      var cc = el('div', 'panelito'); cc.appendChild(el('h3', '', 'Carpeta del cliente'));
+      var fl = el('div', 'linea');
+      function ir(url, txt, cls) { if (!seguro(url || '')) return; var a = el('a', cls || 'btn sec chico', txt); a.href = url; a.rel = 'noopener noreferrer'; a.style.textDecoration = 'none'; fl.appendChild(a); }
+      ir(p.enlaceCliente, 'Abrir el panel del cliente', 'btn chico');
+      if (p.enlaceCliente) fl.appendChild(boton('Copiar enlace para el cliente', 'btn sec chico', function () {
+        var t = el('div', 'temporal', p.enlaceCliente); t.style.fontSize = '13px';
+        ventana('Enlace del cliente', 'Quien tenga este enlace ve el avance y los pagos de este proyecto. Compártelo solo con tu cliente.', t, [{ txt: 'Copiar', sec: true, cierra: false, fn: function (b) { try { navigator.clipboard.writeText(p.enlaceCliente).then(function () { b.textContent = 'Copiado'; }, function () { b.textContent = 'Selecciónalo y copia'; }); } catch (e) { b.textContent = 'Selecciónalo y copia'; } } }, { txt: 'Listo' }]);
+      }));
+      else if (seguro(p.panel || '')) ir(p.panel, 'Panel que ya tiene el cliente', 'btn chico');
+      else fl.appendChild(boton('Crear panel y carpeta del cliente', 'btn chico', function () { guardar(['apiPanelActivar', p.id]); }));
+      ir(p.carpeta, 'Carpeta en Drive'); ir(p.contrato, 'Contrato'); ir(p.acta, 'Acta de entrega'); if (p.enlaceCliente) ir(p.panel, 'Panel anterior');
+      cc.appendChild(fl); c.appendChild(cc);
+    } else c.appendChild(el('p', '', 'Etapa: ' + detalle.etapas[p.etapa - 1]));
+
+    var caja = el('div', 'panelito'), cab = el('div', 'barra'); cab.style.marginBottom = '8px';
+    var t = el('h3', '', 'Pasos'); t.style.margin = '0'; cab.appendChild(t);
+    if (hechos) cab.appendChild(boton(verHechos ? 'Ocultar los listos' : (hechos === 1 ? 'Ver 1 paso listo' : 'Ver los ' + hechos + ' listos'), 'btn sec chico', function () { verHechos = !verHechos; pintarProyecto(); }));
+    caja.appendChild(cab);
+    pasos.filter(function (s) { return verHechos || !s.hecho; }).forEach(function (s) { caja.appendChild(filaPaso(s, admin)); });
+    if (pasos.length && hechos === pasos.length && !verHechos) caja.appendChild(el('p', 'lead', 'Todos los pasos están listos.'));
+    if (admin) {
+      var f = el('form', 'linea'); f.style.marginTop = '12px';
+      var i = el('input'); i.placeholder = 'Agregar un paso'; i.setAttribute('aria-label', 'Agregar un paso'); f.appendChild(i);
+      var b = el('button', 'btn sec', 'Agregar'); b.type = 'submit'; f.appendChild(b);
+      f.addEventListener('submit', function (e) { e.preventDefault(); if (i.value.trim()) { b.disabled = true; guardar(['apiPasoNuevo', p.id, i.value]); } });
+      caja.appendChild(f);
+    }
+    c.appendChild(caja);
+    if (!admin) return;
+
+    var com = el('div', 'panelito'); com.appendChild(el('h3', '', 'Comentarios'));
+    var fc = el('form', 'linea'), ic = el('input'); ic.placeholder = 'Escribe un comentario'; ic.setAttribute('aria-label', 'Comentario'); fc.appendChild(ic);
+    var bc = el('button', 'btn sec', 'Publicar'); bc.type = 'submit'; fc.appendChild(bc);
+    fc.addEventListener('submit', function (e) { e.preventDefault(); if (ic.value.trim()) { bc.disabled = true; guardar(['apiComentar', p.id, ic.value]); } });
+    com.appendChild(fc);
+    detalle.comentarios.forEach(function (x) { var d = el('div', 'coment'); d.appendChild(el('small', '', x.autor + ' · ' + x.fecha)); d.appendChild(document.createTextNode(x.texto)); com.appendChild(d); });
+    c.appendChild(com);
+
+    var dat = el('form', 'panelito'); dat.appendChild(el('h3', '', 'Datos del proyecto'));
+    function campo(rotulo, valor, tipo) {
+      var w = el('label', '', rotulo), x = el(tipo || 'input'); x.value = valor || ''; if (tipo === 'textarea') x.rows = 5; w.appendChild(x); x.style.marginTop = '6px'; return { w: w, x: x };
+    }
+    var cn = campo('Nombre', p.nombre), cd = campo('Enlace de la carpeta en Drive', p.carpeta), cp = campo('Enlace del panel anterior', p.panel), co = campo('Enlace del contrato (visible para el cliente)', p.contrato), ca = campo('Enlace del acta de entrega (visible para el cliente)', p.acta), nt = campo('Notas', p.nota, 'textarea');
+    var dos = el('div', 'dos'); dos.appendChild(cd.w); dos.appendChild(cp.w); dos.appendChild(co.w); dos.appendChild(ca.w);
+    dat.appendChild(cn.w); dat.appendChild(dos); dat.appendChild(nt.w);
+    var bs = el('div', 'linea'); bs.style.marginTop = '14px';
+    var g = el('button', 'btn', 'Guardar datos'); g.type = 'submit'; bs.appendChild(g);
+    bs.appendChild(boton('Archivar proyecto', 'btn sec', function () {
+      ventana('¿Archivar ' + p.nombre + '?', 'Sale del tablero. No se borra: queda en la hoja.', null,
+        [{ txt: 'Cancelar', sec: true }, { txt: 'Sí, archivar', fn: function () { pedir(['apiProyectoEditar', p.id, { archivado: true }], function (r) { tablero = r; pintarTablero(); }); } }]);
+    }));
+    dat.appendChild(bs);
+    dat.addEventListener('submit', function (e) { e.preventDefault(); g.disabled = true; pedir(['apiProyectoEditar', p.id, { nombre: cn.x.value, carpeta: cd.x.value, panel: cp.x.value, contrato: co.x.value, acta: ca.x.value, nota: nt.x.value }], aplicar, function () { g.disabled = false; }); });
+    c.appendChild(dat);
+  }
+
+  function filaPaso(s, admin) {
+    var f = el('div', 'paso' + (s.hecho ? ' hecho' : '') + (!s.hecho && s.fecha && s.fecha < detalle.hoy ? ' vencido' : ''));
+    var k = el('input'); k.type = 'checkbox'; k.checked = s.hecho; k.setAttribute('aria-label', 'Marcar listo: ' + s.texto);
+    k.addEventListener('change', function () { k.disabled = true; guardar(['apiPasoHecho', s.id, k.checked]); });
+    f.appendChild(k);
+    var t = el('div', 't', s.texto);
+    if (s.hecho && s.hechoEn) t.appendChild(el('small', '', 'Listo el ' + fechaCorta(s.hechoEn) + (s.hechoPor ? ' por ' + s.hechoPor : '')));
+    if (!admin && s.fecha) t.appendChild(el('small', '', 'Para el ' + fechaCorta(s.fecha)));
+    f.appendChild(t);
+    if (!admin) return f;
+    var d = el('input'); d.type = 'date'; d.value = s.fecha; d.setAttribute('aria-label', 'Fecha');
+    d.addEventListener('change', function () { guardar(['apiPasoEditar', s.id, { fecha: d.value }]); });
+    f.appendChild(d);
+    var r = el('select'); r.setAttribute('aria-label', 'Responsable');
+    var lista = [{ usuario: '', nombre: 'Sin responsable' }].concat(detalle.personas);
+    if (s.responsable && !lista.some(function (x) { return x.usuario === s.responsable; })) lista.push({ usuario: s.responsable, nombre: s.responsable });
+    lista.forEach(function (x) { var o = el('option', '', x.nombre); o.value = x.usuario; r.appendChild(o); });
+    r.value = s.responsable;
+    r.addEventListener('change', function () { guardar(['apiPasoEditar', s.id, { responsable: r.value }]); });
+    f.appendChild(r);
+    f.appendChild(boton('Editar', 'btn sec chico', function () {
+      var i = el('textarea'); i.rows = 4; i.value = s.texto; i.setAttribute('aria-label', 'Texto del paso');
+      ventana('Editar paso', '', i, [
+        { txt: 'Quitar paso', sec: true, fn: function () { guardar(['apiPasoEditar', s.id, { quitado: true }]); } },
+        { txt: 'Cancelar', sec: true },
+        { txt: 'Guardar', fn: function () { var v = i.value; guardar(['apiPasoEditar', s.id, { texto: v }]); } }]);
+    }));
+    return f;
+  }
+
+  /* ---------- mi panel, tareas y ventas ---------- */
+  var panel = null, tareas = null, ventas = null, verTareasHechas = false;
+
+  function dinero(n) { return '$' + Number(n).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+  function tarjeta(titulo, extra) { var p = el('div', 'panelito'); var h = el('h3', '', titulo); p.appendChild(h); if (extra) p.appendChild(extra); return p; }
+  function verModulo(id) { moduloActual = id; pintarNav(menuVisible()); window.scrollTo(0, 0); }
+  function verProyecto(id) { verModulo('proyectos'); abrirProyecto(id); }
+  function nombrePersona(lista, u) { var x = lista.filter(function (p) { return p.usuario === u; })[0]; return x ? x.nombre : u; }
+
+  function abrirPanel() {
+    cargando('Preparando tu panel…');
+    pedir(['apiPanel'], function (r) { panel = r; pintarPanel(); }, function () { $('pr').innerHTML = ''; });
+  }
+  function pintarPanel() {
+    var c = $('pr'); c.innerHTML = '';
+    var barra = el('div', 'barra'), tit = el('div');
+    tit.appendChild(el('h2', '', 'Hola, ' + perfil.nombre));
+    tit.appendChild(el('p', 'lead', 'Así va Moodulart hoy, ' + fechaCorta(panel.hoy) + '.')); tit.lastChild.style.margin = '0';
+    barra.appendChild(tit); barra.appendChild(boton('Actualizar', 'btn sec chico', abrirPanel)); c.appendChild(barra);
+
+    var d = panel.dinero;
+    if (d.error) c.appendChild(el('div', 'vacio', d.error));
+    else {
+      var k = el('div', 'kpis');
+      [['Vendido', d.vendido, '#2F7DE1'], ['Cobrado', d.cobrado, '#19A974'], ['Por cobrar', d.porCobrar, '#F26A2E'], ['Gastado', d.gastado, '#F5B301']].forEach(function (x) {
+        var t = el('div', 'kpi'); t.style.setProperty('--mc', x[2]); t.appendChild(el('span', '', x[0])); t.appendChild(el('b', '', dinero(x[1]))); k.appendChild(t);
+      });
+      c.appendChild(k);
+    }
+
+    var at = tarjeta('Necesita tu atención');
+    if (!panel.atencion.length) at.appendChild(el('p', 'lead', 'Nada urgente por ahora.'));
+    panel.atencion.forEach(function (a) {
+      at.appendChild(boton(a.texto, 'aviso-fila', function () { if (a.tipo === 'proyecto') verProyecto(a.id); else irA(a.tipo); }));
+    });
+    c.appendChild(at);
+
+    var dos = el('div', 'dos');
+    var mt = tarjeta('Tareas pendientes');
+    if (!panel.tareas.length) mt.appendChild(el('p', 'lead', 'No hay tareas pendientes.'));
+    panel.tareas.slice(0, 6).forEach(function (t) { mt.appendChild(filaTarea(t, panel, false, abrirPanel)); });
+    mt.appendChild(formTarea(panel.personas, panel.yo, abrirPanel));
+    if (panel.tareas.length > 6) mt.appendChild(boton('Ver las ' + panel.tareas.length + ' tareas', 'btn sec chico', function () { irA('tareas'); }));
+    dos.appendChild(mt);
+    var ag = tarjeta('Lo que viene');
+    if (!panel.pendientes.length) ag.appendChild(el('p', 'lead', 'Ningún paso pendiente tiene fecha.'));
+    panel.pendientes.forEach(function (x) {
+      var b = boton('', 'fecha-fila' + (x.fecha < panel.hoy ? ' vencido' : ''), function () { verProyecto(x.proyectoId); });
+      b.appendChild(el('b', '', fechaCorta(x.fecha))); var s = el('span'); s.appendChild(el('b', '', x.proyecto)); s.appendChild(document.createTextNode(x.texto)); b.appendChild(s); ag.appendChild(b);
+    });
+    dos.appendChild(ag); c.appendChild(dos);
+
+    var pr = tarjeta('Proyectos en marcha'), g = el('div', 'grid');
+    panel.proyectos.forEach(function (p) {
+      var b = boton('', 'proy', function () { verProyecto(p.id); });
+      b.appendChild(el('b', '', p.nombre)); b.appendChild(el('small', '', p.etapa + '. ' + panel.etapas[p.etapa - 1]));
+      var av = el('div', 'avance'), i = el('i'); i.style.width = (p.total ? Math.round(p.hechos * 100 / p.total) : 0) + '%'; av.appendChild(i); b.appendChild(av);
+      b.appendChild(el('small', '', p.hechos + ' de ' + p.total + ' pasos'));
+      if (p.dinero) b.appendChild(el('small', '', 'Cobrado ' + dinero(p.dinero.cobrado) + ' de ' + dinero(p.dinero.monto) + ' · gastado ' + dinero(p.dinero.gastado)));
+      if (p.vencidos) b.appendChild(el('span', 'alerta', p.vencidos + (p.vencidos === 1 ? ' atrasado' : ' atrasados')));
+      g.appendChild(b);
+    });
+    if (!panel.proyectos.length) g.appendChild(el('div', 'vacio', 'Todavía no hay proyectos.'));
+    pr.appendChild(g); c.appendChild(pr);
+
+    var dos2 = el('div', 'dos');
+    var ob = tarjeta('Obras programadas');
+    if (!panel.obras.length) ob.appendChild(el('p', 'lead', 'Pon fecha a los pasos de entrega y montaje para verlas aquí.'));
+    panel.obras.forEach(function (o) {
+      var b = boton('', 'fecha-fila' + (o.cruce.length ? ' vencido' : ''), function () { verProyecto(o.proyectoId); });
+      b.appendChild(el('b', '', fechaCorta(o.inicio) + (o.fin !== o.inicio ? ' al ' + fechaCorta(o.fin) : '')));
+      var s = el('span'); s.appendChild(el('b', '', o.proyecto)); if (o.cruce.length) s.appendChild(document.createTextNode('Se cruza con ' + o.cruce.join(', '))); b.appendChild(s); ob.appendChild(b);
+    });
+    dos2.appendChild(ob);
+    var ve = tarjeta('Ventas abiertas');
+    panel.ventas.forEach(function (v) { var f = boton('', 'conteo', function () { irA('ventas'); }); f.appendChild(el('span', '', v.etapa)); f.appendChild(el('b', '', String(v.cuantas))); ve.appendChild(f); });
+    dos2.appendChild(ve); c.appendChild(dos2);
+
+    var pie = el('div', 'linea');
+    if (!d.error && d.itbms) pie.appendChild(el('span', 'chip', 'ITBMS: facturado ' + dinero(d.itbms.facturado) + ' de ' + dinero(d.itbms.tope) + ' · ' + d.itbms.alerta));
+    [[d.url, 'Abrir el libro de finanzas'], [panel.tablas, 'Ver las tablas en Drive']].forEach(function (x) { if (!seguro(x[0] || '')) return; var a = el('a', 'btn sec chico', x[1]); a.href = x[0]; a.rel = 'noopener noreferrer'; a.style.textDecoration = 'none'; pie.appendChild(a); });
+    c.appendChild(pie);
+  }
+
+  function filaTarea(t, datos, completa, recargar) {
+    var f = el('div', 'tarea' + (t.hecha ? ' hecho' : '') + (!t.hecha && t.fecha && t.fecha < datos.hoy ? ' vencido' : ''));
+    var k = el('input'); k.type = 'checkbox'; k.checked = t.hecha; k.setAttribute('aria-label', 'Marcar lista: ' + t.texto);
+    k.addEventListener('change', function () { k.disabled = true; pedir(['apiTareaEditar', t.id, { hecha: k.checked }], recargar, recargar); });
+    f.appendChild(k);
+    var x = el('div', 't', t.texto), det = [];
+    if (t.fecha) det.push(fechaCorta(t.fecha)); if (t.responsable) det.push(nombrePersona(datos.personas, t.responsable));
+    if (det.length) x.appendChild(el('small', '', det.join(' · ')));
+    f.appendChild(x);
+    if (completa && datos.esAdmin) f.appendChild(boton('Editar', 'btn sec chico', function () { editarTarea(t, datos, recargar); }));
+    return f;
+  }
+  function selectorPersona(personas, valor) {
+    var s = el('select'); s.setAttribute('aria-label', 'Responsable');
+    var l = [{ usuario: '', nombre: 'Sin responsable' }].concat(personas);
+    if (valor && !l.some(function (p) { return p.usuario === valor; })) l.push({ usuario: valor, nombre: valor });
+    l.forEach(function (p) { var o = el('option', '', p.nombre); o.value = p.usuario; s.appendChild(o); }); s.value = valor || ''; return s;
+  }
+  function formTarea(personas, yo, recargar) {
+    var f = el('form', 'linea nueva-tarea'), i = el('input'); i.placeholder = 'Nueva tarea'; i.setAttribute('aria-label', 'Nueva tarea');
+    var d = el('input'); d.type = 'date'; d.setAttribute('aria-label', 'Fecha');
+    var s = selectorPersona(personas, personas.some(function (p) { return p.usuario === yo; }) ? yo : '');
+    var b = el('button', 'btn', 'Agregar'); b.type = 'submit';
+    [i, d, s, b].forEach(function (x) { f.appendChild(x); });
+    f.addEventListener('submit', function (e) { e.preventDefault(); if (!i.value.trim()) return i.focus(); b.disabled = true; pedir(['apiTareaNueva', { texto: i.value, fecha: d.value, responsable: s.value }], recargar, function () { b.disabled = false; }); });
+    return f;
+  }
+  function editarTarea(t, datos, recargar) {
+    var w = el('div');
+    var i = el('textarea'); i.rows = 2; i.value = t.texto; i.setAttribute('aria-label', 'Tarea');
+    var d = el('input'); d.type = 'date'; d.value = t.fecha; d.setAttribute('aria-label', 'Fecha');
+    var s = selectorPersona(datos.personas, t.responsable);
+    var n = el('textarea'); n.rows = 4; n.value = t.nota; n.placeholder = 'Detalles'; n.setAttribute('aria-label', 'Detalles');
+    [i, d, s, n].forEach(function (x) { x.style.marginBottom = '8px'; w.appendChild(x); });
+    ventana('Editar tarea', '', w, [
+      { txt: 'Quitar', sec: true, fn: function () { pedir(['apiTareaEditar', t.id, { quitada: true }], recargar); } },
+      { txt: 'Cancelar', sec: true },
+      { txt: 'Guardar', fn: function () { pedir(['apiTareaEditar', t.id, { texto: i.value, fecha: d.value, responsable: s.value, nota: n.value }], recargar); } }]);
+  }
+
+  function abrirTareas() {
+    cargando('Cargando las tareas…');
+    pedir(['apiTareas'], function (r) { tareas = r; pintarTareas(); }, function () { $('pr').innerHTML = ''; });
+  }
+  function pintarTareas() {
+    var c = $('pr'); c.innerHTML = '';
+    var abiertas = tareas.tareas.filter(function (t) { return !t.hecha; }), hechas = tareas.tareas.filter(function (t) { return t.hecha; });
+    c.appendChild(el('h2', '', tareas.esAdmin ? 'Tareas' : 'Mis tareas'));
+    c.appendChild(el('p', 'lead', abiertas.length + (abiertas.length === 1 ? ' pendiente.' : ' pendientes.')));
+    var p = el('div', 'panelito');
+    var recargar = function (r) { if (r && r.tareas) { tareas = r; pintarTareas(); } else abrirTareas(); };
+    if (tareas.esAdmin) p.appendChild(formTarea(tareas.personas, tareas.yo, recargar));
+    abiertas.forEach(function (t) { p.appendChild(filaTarea(t, tareas, true, recargar)); });
+    if (!abiertas.length) p.appendChild(el('p', 'lead', 'Todo al día.'));
+    if (hechas.length) {
+      p.appendChild(boton(verTareasHechas ? 'Ocultar las listas' : 'Ver listas (' + hechas.length + ')', 'btn sec chico', function () { verTareasHechas = !verTareasHechas; pintarTareas(); }));
+      if (verTareasHechas) hechas.forEach(function (t) { p.appendChild(filaTarea(t, tareas, true, recargar)); });
+    }
+    c.appendChild(p);
+  }
+
+  function abrirVentas() {
+    cargando('Cargando las ventas…');
+    pedir(['apiVentas'], function (r) { ventas = r; pintarVentas(); }, function () { $('pr').innerHTML = ''; });
+  }
+  function aplicarVentas(r) { ventas = r; pintarVentas(); }
+  function pintarVentas() {
+    var c = $('pr'); c.innerHTML = '';
+    var barra = el('div', 'barra'), tit = el('div'); tit.appendChild(el('h2', '', 'Ventas'));
+    var n = ventas.oportunidades.length; tit.appendChild(el('p', 'lead', n + (n === 1 ? ' oportunidad abierta.' : ' oportunidades abiertas.'))); tit.lastChild.style.margin = '0';
+    barra.appendChild(tit);
+    barra.appendChild(boton('+ Nueva oportunidad', 'btn', function () {
+      var i = el('input'); i.placeholder = 'Ejemplo: Cocina | Nombre'; i.setAttribute('aria-label', 'Nombre');
+      ventana('Nueva oportunidad', 'Entra en Leads.', i, [{ txt: 'Cancelar', sec: true }, { txt: 'Crear', fn: function () { pedir(['apiVentaNueva', i.value], aplicarVentas); } }]); i.focus();
+    }));
+    c.appendChild(barra);
+    var t = el('div', 'tablero');
+    ventas.etapas.forEach(function (nombre, k) {
+      var etapa = k + 1, mias = ventas.oportunidades.filter(function (o) { return o.etapa === etapa; });
+      var col = el('div', 'columna' + (mias.length ? '' : ' vacia')); col.style.setProperty('--mc', COLORES[k]);
+      var h = el('h3', '', nombre); h.appendChild(el('span', '', String(mias.length))); col.appendChild(h);
+      mias.forEach(function (o) {
+        var b = boton('', 'proy', function () { abrirVenta(o); });
+        b.appendChild(el('b', '', o.nombre)); if (o.monto) b.appendChild(el('small', '', 'Monto: ' + o.monto)); if (o.siguiente) b.appendChild(el('small', '', 'Sigue: ' + o.siguiente));
+        if (o.fecha) b.appendChild(el('span', o.fecha <= ventas.hoy ? 'alerta' : 'chip', 'Seguir el ' + fechaCorta(o.fecha)));
+        b.draggable = true; b.addEventListener('dragstart', function (e) { e.dataTransfer.setData('text/plain', o.id); });
+        col.appendChild(b);
+      });
+      col.addEventListener('dragover', function (e) { e.preventDefault(); col.classList.add('sobre'); });
+      col.addEventListener('dragleave', function () { col.classList.remove('sobre'); });
+      col.addEventListener('drop', function (e) { e.preventDefault(); col.classList.remove('sobre'); var id = e.dataTransfer.getData('text/plain'); if (id) pedir(['apiVentaEditar', id, { etapa: etapa }], aplicarVentas); });
+      t.appendChild(col);
+    });
+    c.appendChild(t);
+  }
+  function abrirVenta(o) {
+    var c = $('pr'); c.innerHTML = ''; window.scrollTo(0, 0);
+    c.appendChild(boton('← Volver a ventas', 'btn sec chico', pintarVentas));
+    var h = el('h2', '', o.nombre); h.style.marginTop = '16px'; c.appendChild(h);
+    var f = el('form', 'panelito');
+    function campo(rotulo, nodo, valor) { var w = el('label', '', rotulo); nodo.value = valor || ''; nodo.style.marginTop = '6px'; w.appendChild(nodo); return { w: w, x: nodo }; }
+    var s = el('select'); ventas.etapas.forEach(function (n, i) { var op = el('option', '', n); op.value = i + 1; s.appendChild(op); });
+    var fecha = el('input'); fecha.type = 'date';
+    var nota = el('textarea'); nota.rows = 4;
+    var cn = campo('Nombre', el('input'), o.nombre), ce = campo('Etapa', s, o.etapa), cm = campo('Monto cotizado', el('input'), o.monto), cs = campo('Siguiente paso', el('input'), o.siguiente), cf = campo('Seguir el día', fecha, o.fecha), no = campo('Notas', nota, o.nota), co = campo('Agregar comentario', el('input'), '');
+    var a = el('div', 'dos'); a.appendChild(ce.w); a.appendChild(cm.w); var b = el('div', 'dos'); b.appendChild(cs.w); b.appendChild(cf.w);
+    [cn.w, a, b, no.w, co.w].forEach(function (x) { f.appendChild(x); });
+    var bs = el('div', 'linea'); bs.style.marginTop = '14px';
+    var g = el('button', 'btn', 'Guardar'); g.type = 'submit'; bs.appendChild(g);
+    bs.appendChild(boton('El cliente aprobó: crear proyecto', 'btn sec', function () {
+      ventana('¿Crear el proyecto de ' + o.nombre + '?', 'Sale de ventas y nace en Proyectos con los pasos de la plantilla. Guarda antes si cambiaste algo.', null,
+        [{ txt: 'Cancelar', sec: true }, { txt: 'Sí, crear', fn: function () { verModulo('proyectos'); cargando('Creando el proyecto…'); pedir(['apiVentaAprobar', o.id], function (r) { detalle = r; pintarProyecto(); }, function () { irA('ventas'); }); } }]);
+    }));
+    bs.appendChild(boton('No se dio', 'btn sec', function () {
+      ventana('¿Cerrar ' + o.nombre + ' como no ganada?', 'Sale del tablero. Queda guardada en la hoja.', null, [{ txt: 'Cancelar', sec: true }, { txt: 'Sí, cerrar', fn: function () { pedir(['apiVentaEditar', o.id, { perdida: true }], aplicarVentas); } }]);
+    }));
+    f.appendChild(bs);
+    o.comentarios.forEach(function (x) { var d = el('div', 'coment'); d.appendChild(el('small', '', x.autor + ' · ' + x.fecha)); d.appendChild(document.createTextNode(x.texto)); f.appendChild(d); });
+    f.addEventListener('submit', function (e) {
+      e.preventDefault(); g.disabled = true;
+      pedir(['apiVentaEditar', o.id, { nombre: cn.x.value, etapa: Number(ce.x.value), monto: cm.x.value, siguiente: cs.x.value, fecha: cf.x.value, nota: no.x.value, comentario: co.x.value.trim() }], aplicarVentas, function () { g.disabled = false; });
+    });
+    c.appendChild(f);
+  }
+
+  function abrirNativo(id) {
+    aviso('m-proyectos', '');
+    if (perfil.esAdmin && vistaComo !== 'todo') { cargando(SIN_CLAVES ? 'La vista de otras personas se activa cuando enciendas las claves.' : 'Para ver lo que ve otra persona, entra con su usuario.'); return; }
+    ({ panel: abrirPanel, proyectos: abrirProyectos, ventas: abrirVentas, tareas: abrirTareas })[id]();
+  }
+
+  /* ---------- panel del cliente (se abre con su enlace, sin cuenta) ---------- */
+  function abrirCliente() {
+    var v = $('v-cliente'); v.textContent = 'Abriendo tu proyecto…'; mostrar('v-cliente');
+    api('apiCliente', PANEL_CLIENTE).then(function (r) {
+      if (!r.ok) { v.textContent = 'Este enlace no está activo. Escríbenos y te enviamos el correcto.'; return; }
+      pintarCliente(r, 0);
+    }, function () { v.textContent = 'No pudimos abrir tu proyecto. Revisa tu conexión e inténtalo de nuevo.'; });
+  }
+  function pintarCliente(r, sel) {
+    var v = $('v-cliente'); v.innerHTML = '';
+    var logo = document.querySelector('#v-login svg.logo, #f-clave svg.logo, .lateral svg.logo');
+    if (logo) { var l = logo.cloneNode(true); l.style.width = '96px'; v.appendChild(l); }
+    v.appendChild(el('h2', '', r.nombre));
+    v.appendChild(el('p', 'lead', 'Hoy vas en: ' + r.hitos[r.etapa - 1][0] + '.'));
+    var ps = el('div', 'pestanas');
+    ['Seguimiento', 'Contrato', 'Acta de entrega', 'Recibo de pago'].forEach(function (n, i) { var b = boton(n, 'btn sec chico', function () { pintarCliente(r, i); }); b.setAttribute('aria-pressed', i === sel ? 'true' : 'false'); ps.appendChild(b); });
+    v.appendChild(ps);
+    var c = el('div', 'panelito'); v.appendChild(c);
+    function enlace(url, txt) { var a = el('a', 'btn', txt); a.href = url; a.rel = 'noopener noreferrer'; a.style.textDecoration = 'none'; a.style.display = 'inline-block'; c.appendChild(a); }
+    if (sel === 0) r.hitos.forEach(function (h, i) {
+      var f = el('div', 'hito' + (i < r.etapa - 1 ? ' listo' : i === r.etapa - 1 ? ' actual' : ''));
+      f.appendChild(el('i', '', i < r.etapa - 1 ? '✓' : String(i + 1)));
+      var t = el('div'); t.appendChild(el('b', '', h[0])); t.appendChild(el('small', '', h[1])); f.appendChild(t); c.appendChild(f);
+    });
+    if (sel === 1) { c.appendChild(el('p', '', r.contrato ? 'Aquí está tu contrato.' : 'Estamos preparando tu contrato. Aparecerá aquí.')); if (seguro(r.contrato)) enlace(r.contrato, 'Abrir el contrato'); }
+    if (sel === 2) { c.appendChild(el('p', '', r.acta ? 'Aquí está tu acta de entrega.' : 'El acta se activa cuando lleguemos a la entrega. La revisamos juntos en el recorrido.')); if (seguro(r.acta)) enlace(r.acta, 'Abrir el acta'); }
+    if (sel === 3) {
+      var p = r.pagos;
+      if (!p) c.appendChild(el('p', '', 'Estamos actualizando tus pagos. Escríbenos si los necesitas hoy.'));
+      else {
+        c.appendChild(el('h3', '', p.porCobrar > 0 ? 'Saldo por pagar: ' + dinero(p.porCobrar) : '¡Estás al día!'));
+        c.appendChild(el('p', '', 'Valor del proyecto ' + dinero(p.monto) + ' · pagado ' + dinero(p.cobrado)));
+        p.recibos.forEach(function (x) { var d = el('div', 'coment'); d.appendChild(el('small', '', x.fecha + (x.forma ? ' · ' + x.forma : ''))); d.appendChild(document.createTextNode(x.hito + ': ' + dinero(x.total) + ' recibido. ¡Gracias!')); c.appendChild(d); });
+      }
+    }
+  }
+
+  /* ---------- ventana ---------- */
+  function ventana(titulo, texto, extra, botones) {
+    var m = $('modal'); m.innerHTML = '';
+    m.appendChild(el('h3', '', titulo)); if (texto) m.appendChild(el('p', '', texto));
+    if (extra) m.appendChild(extra);
+    var bs = el('div', 'btns');
+    botones.forEach(function (b) {
+      var x = el('button', 'btn' + (b.sec ? ' sec' : ''), b.txt); x.type = 'button';
+      x.addEventListener('click', function () { if (b.cierra !== false) cerrar(); if (b.fn) b.fn(x); });
+      bs.appendChild(x);
+    });
+    m.appendChild(bs); $('velo').classList.remove('oculto');
+    var p = m.querySelector('button.btn:not(.sec)') || m.querySelector('button'); if (p) p.focus();
+  }
+  function cerrar() { $('velo').classList.add('oculto'); $('modal').innerHTML = ''; }
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') cerrar(); });
+
+  function verTemporal(nombre, usuario, temp, intro) {
+    var t = el('div', 'temporal', temp);
+    ventana(intro || 'Clave temporal de ' + nombre,
+      'Usuario: ' + usuario + '. Pásasela por un canal privado. Se muestra solo ahora, y ' + nombre + ' deberá cambiarla al entrar.', t,
+      [{ txt: 'Copiar clave', sec: true, cierra: false, fn: function (x) {
+          try { navigator.clipboard.writeText(temp).then(function () { x.textContent = 'Copiada'; }, function () { x.textContent = 'Selecciónala y copia'; }); } catch (e) { x.textContent = 'Selecciónala y copia'; }
+        } },
+       { txt: 'Listo', fn: function () { cargarUsuarios(); } }]);
+  }
+
+  /* ---------- usuarios (solo desarrolladora y dueño) ---------- */
+  function abrirUsuarios() { verSeccion('usuarios'); pintarNav(menuVisible()); $('f-nuevo').classList.add('oculto'); aviso('m-usuarios', ''); cargarUsuarios(); }
+  function cargarUsuarios() {
+    api('apiUsuarios', token).then(function (r) {
+      if (!r.ok) return expirada();
+      var l = $('lista'); l.innerHTML = '';
+      r.usuarios.forEach(function (u) {
+        var f = el('div', 'fila');
+        var a = el('div'); a.appendChild(el('b', '', u.nombre)); a.appendChild(el('small', '', 'usuario: ' + u.usuario));
+        var b = el('div'); b.appendChild(el('span', 'chip', u.rolNombre));
+        var c = el('div'); c.appendChild(el('span', 'chip' + (u.activo ? (u.debeCambiar ? ' pend' : '') : ' off'), !u.activo ? 'Desactivado' : (u.debeCambiar ? 'Clave temporal sin cambiar' : 'Activo')));
+        c.appendChild(el('small', '', u.ultimoIngreso ? 'Último ingreso: ' + u.ultimoIngreso : 'Aún no ha entrado'));
+        var bt = el('div', 'btns');
+        var r1 = el('button', 'btn sec chico', 'Restablecer clave'); r1.type = 'button';
+        r1.addEventListener('click', function () {
+          ventana('¿Restablecer la clave de ' + u.nombre + '?', 'Se anula la clave actual y se crea una temporal que tendrás que pasarle.', null,
+            [{ txt: 'Cancelar', sec: true }, { txt: 'Sí, restablecer', fn: function () {
+              api('apiRestablecer', token, u.usuario).then(function (x) {
+                if (x.error === 'sesion') return expirada();
+                if (!x.ok) return aviso('m-usuarios', x.error, 'error');
+                verTemporal(x.nombre, x.usuario, x.temporal);
+              }, fallo('m-usuarios'));
+            } }]);
+        });
+        var r2 = el('button', 'btn sec chico', u.activo ? 'Desactivar' : 'Activar'); r2.type = 'button';
+        r2.addEventListener('click', function () {
+          api('apiEstado', token, u.usuario, !u.activo).then(function (x) {
+            if (x.error === 'sesion') return expirada();
+            if (!x.ok) return aviso('m-usuarios', x.error, 'error');
+            aviso('m-usuarios', ''); cargarUsuarios();
+          }, fallo('m-usuarios'));
+        });
+        bt.appendChild(r1); bt.appendChild(r2);
+        f.appendChild(a); f.appendChild(b); f.appendChild(c); f.appendChild(bt);
+        l.appendChild(f);
+      });
+    }, fallo('m-usuarios'));
+  }
+  $('b-nuevo').addEventListener('click', function () { $('f-nuevo').classList.toggle('oculto'); aviso('m-nuevo', ''); });
+  $('b-nuevo-cancel').addEventListener('click', function () { $('f-nuevo').classList.add('oculto'); });
+  $('f-nuevo').addEventListener('submit', function (e) {
+    e.preventDefault();
+    api('apiCrearUsuario', token, $('n-usuario').value, $('n-nombre').value, $('n-rol').value).then(function (r) {
+      if (r.error === 'sesion') return expirada();
+      if (!r.ok) return aviso('m-nuevo', r.error, 'error');
+      $('n-usuario').value = ''; $('n-nombre').value = ''; $('f-nuevo').classList.add('oculto');
+      verTemporal(r.nombre, r.usuario, r.temporal, 'Usuario creado: ' + r.nombre);
+    }, fallo('m-nuevo'));
+  });
+
+  /* ---------- arranque ---------- */
+  token = leerToken();
+  if (PANEL_CLIENTE) {
+    abrirCliente();
+  } else if (SIN_CLAVES) {
+    api('apiSesion', '').then(function (r) {
+      if (!r.ok) return sinPermiso();
+      perfil = r.perfil; menu = r.menu; pintarApp();
+    }, sinPermiso);
+  } else if (token) {
+    mostrar('v-login'); aviso('m-login', 'Abriendo tu sesión…');
+    api('apiSesion', token).then(function (r) {
+      if (!r.ok) { guardarToken(''); aviso('m-login', ''); return; }
+      aviso('m-login', ''); perfil = r.perfil; menu = r.menu;
+      if (perfil.debeCambiar) abrirCambioClave(true); else pintarApp();
+    }, function () { guardarToken(''); aviso('m-login', ''); });
+  } else { mostrar('v-login'); }
+})();
+</script>
+</body>
+</html>
