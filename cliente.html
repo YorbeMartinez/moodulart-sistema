@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+</head>
+<body>
+<title>Tu proyecto | Moodulart</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: cabecera con el nombre del cliente y el avance en grande, luego lo que sigue, las 9 etapas, el tiempo, los pagos y el detalle de pasos. */
+:root{
+  --bg:#ffffff; --surface:#ffffff; --ink:#14161A; --muted:#5F6672; --line:#E8EAEE; --track:#EEF0F3;
+  --navy:#ffffff; --on-navy:#14161A; --on-navy-muted:#5F6672;
+  --done:#2F7DE1; --now:#F26A2E; --good:#19A974; --warn:#F5B301;
+  --font-display:'Montserrat',system-ui,sans-serif; --font-body:'Montserrat',system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:15px;line-height:1.5;padding-inline:16px}
+h1,h2,h3{font-family:var(--font-display);margin:0;text-wrap:balance;font-weight:600}
+.num{font-variant-numeric:tabular-nums}
+.hero{background:var(--navy);color:var(--on-navy);margin-inline:-16px;padding:28px 16px 30px}
+.hero-in,.wrap{max-width:960px;margin:0 auto}
+.brand{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.logo{height:58px;width:auto;aspect-ratio:1900/1670;color:var(--on-navy);flex:none}
+.eyebrow{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--on-navy-muted)}
+.hero h1{font-size:clamp(24px,5vw,34px);margin-top:18px;letter-spacing:-.01em}
+.hero-grid{display:grid;grid-template-columns:auto 1fr;gap:20px 32px;align-items:center;margin-top:22px}
+.ring{position:relative;width:148px;height:148px;flex:none}
+.ring svg{display:block}
+.ring .pct{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:var(--font-display)}
+.ring .pct b{font-size:38px;font-weight:600;line-height:1}
+.ring .pct span{font-size:12px;color:var(--on-navy-muted);margin-top:4px}
+.facts{display:grid;gap:12px;min-width:0}
+.fact .k{font-size:12px;color:var(--on-navy-muted);text-transform:uppercase;letter-spacing:.08em}
+.fact .v{font-family:var(--font-display);font-size:18px;font-weight:500;margin-top:1px}
+.fact .v small{font-family:var(--font-body);font-size:13px;color:var(--on-navy-muted);font-weight:400}
+.wrap{padding-block:8px 48px}
+section{margin-top:30px}
+h2{font-size:17px;margin-bottom:12px;display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline}
+h2 small{font-family:var(--font-body);font-size:13px;font-weight:400;color:var(--muted)}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:18px}
+.phases{display:grid;grid-template-columns:repeat(var(--np,9),minmax(0,1fr));gap:6px}
+.ph{min-width:0}
+.ph .bar{height:10px;border-radius:5px;background:var(--track);overflow:hidden}
+.ph .bar i{display:block;height:100%;background:var(--done)}
+.ph.now .bar{outline:2px solid var(--now);outline-offset:2px}
+.ph.now .bar i{background:var(--now)}
+.ph .nm{font-size:12px;line-height:1.3;margin-top:9px;color:var(--muted)}
+.ph.on .nm{color:var(--ink);font-weight:500}
+.ph .ct{font-size:11.5px;color:var(--muted);margin-top:2px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:16px;font-size:12.5px;color:var(--muted)}
+.legend span{display:inline-flex;align-items:center;gap:7px}
+.legend i{width:14px;height:8px;border-radius:4px;display:inline-block}
+.time-top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 18px;font-size:13px;color:var(--muted)}
+.tl{position:relative;height:12px;margin:26px 0 8px;background:var(--track);border-radius:6px}
+.tl .fill{position:absolute;left:0;top:0;bottom:0;border-radius:6px;background:var(--done)}
+.tl .today{position:absolute;top:-8px;bottom:-8px;width:2px;background:var(--ink);border-radius:1px}
+.tl .today em{position:absolute;bottom:calc(100% + 4px);left:50%;transform:translateX(-50%);font-style:normal;font-size:11.5px;white-space:nowrap;color:var(--ink);font-weight:500}
+.tl .mk{position:absolute;top:50%;width:12px;height:12px;border-radius:50%;transform:translate(-50%,-50%);background:var(--surface);border:2px solid var(--muted)}
+.tl .mk.d{background:var(--done);border-color:var(--surface);box-shadow:0 0 0 1px var(--done)}
+.tl-ends{display:flex;justify-content:space-between;font-size:12px;color:var(--muted)}
+.dates{display:grid;gap:0;margin-top:18px;border-top:1px solid var(--line)}
+.dr{display:grid;grid-template-columns:96px 1fr auto;gap:4px 14px;align-items:baseline;padding:12px 0;border-bottom:1px solid var(--line)}
+.dr:last-child{border-bottom:0;padding-bottom:0}
+.dr .dt{font-family:var(--font-display);font-weight:500}
+.dr .dt.none{font-family:var(--font-body);font-weight:400;color:var(--muted)}
+.dr .lb{min-width:0}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:500;padding:2px 9px;border-radius:99px;border:1px solid var(--line);white-space:nowrap}
+.chip i{width:8px;height:8px;border-radius:50%;display:inline-block;background:var(--muted)}
+.chip.done i{background:var(--good)} .chip.now i{background:var(--now)} .chip.late i{background:var(--warn)}
+.pays{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.pay{padding:14px}
+.pay .p{font-family:var(--font-display);font-size:24px;font-weight:600}
+.pay .w{font-size:13px;color:var(--muted);margin:2px 0 10px}
+.pay .amt{font-size:13px;margin-bottom:10px}
+details{border-top:1px solid var(--line)}
+details:first-of-type{border-top:0}
+summary{cursor:pointer;display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;justify-content:space-between;padding:12px 0;list-style:none;font-weight:500}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"";width:7px;height:7px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(-45deg);transition:transform .15s;margin-right:4px;flex:none}
+details[open]>summary::before{transform:rotate(45deg)}
+summary .l{display:flex;align-items:center;flex:1 1 220px;min-width:0}
+summary .r{font-size:12.5px;color:var(--muted);font-weight:400}
+summary:focus-visible{outline:2px solid var(--done);outline-offset:2px}
+ul.st{list-style:none;margin:0 0 10px;padding:0 0 0 24px;display:grid;gap:8px}
+ul.st li{display:grid;grid-template-columns:20px 1fr auto;gap:10px;align-items:start;font-size:14px}
+ul.st .ck{width:18px;height:18px;border-radius:50%;border:2px solid var(--line);margin-top:2px}
+ul.st li.d .ck{background:var(--good);border-color:var(--good);position:relative}
+ul.st li.d .ck::after{content:"";position:absolute;left:4px;top:1px;width:4px;height:8px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
+ul.st li.n .ck{border-color:var(--now)}
+ul.st li.p{color:var(--muted)}
+ul.st .when{font-size:12.5px;color:var(--muted);white-space:nowrap}
+.next{display:flex;gap:14px;align-items:flex-start}
+.next .tag{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--now);font-weight:700;flex:none;padding-top:3px}
+.foot{margin-top:34px;font-size:13px;color:var(--muted);display:grid;gap:4px}
+@media (max-width:640px){
+  .hero-grid{grid-template-columns:1fr;justify-items:start}
+  .phases{grid-template-columns:1fr;gap:12px}
+  .ph{display:grid;grid-template-columns:1fr auto;gap:4px 12px;align-items:center}
+  .ph .bar{grid-column:1/-1;order:3}
+  .ph .nm{margin-top:0}.ph .ct{margin-top:0}
+  .pays{grid-template-columns:1fr}
+  .dr{grid-template-columns:1fr auto}
+  .dr .dt{grid-column:1/-1}
+}
+@media (prefers-reduced-motion:reduce){summary::before{transition:none}}
+body::after{content:'';position:fixed;left:0;right:0;top:0;height:5px;background:linear-gradient(90deg,#F26A2E,#2F7DE1,#19A974,#F5B301);z-index:30}
+.hero{border-bottom:1px solid var(--line)}
+.panel{box-shadow:0 1px 2px rgba(20,22,26,.04),0 6px 18px rgba(20,22,26,.05)}
+.pay .p{color:var(--ink)}
+
+/* ===== Módulos fijos: contrato, acta de entrega y recibo de pago ===== */
+.mtabs{display:flex;gap:4px;max-width:960px;margin:18px auto 0;border-bottom:1px solid var(--line);overflow-x:auto}
+.mtabs button{font:inherit;font-weight:500;color:var(--muted);background:transparent;border:0;border-bottom:3px solid transparent;border-radius:6px 6px 0 0;padding:10px 16px;min-height:44px;cursor:pointer;white-space:nowrap}
+.mtabs button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--now)}
+.mtabs button:focus-visible{outline:2px solid var(--now);outline-offset:-2px}
+.mpane[hidden]{display:none}
+.mod{min-width:0}
+.mod h1{font-size:26px;letter-spacing:-.01em}.mod h2{font-size:17px;margin:0 0 10px}.mod h3{font-size:15px}.mod h4{font-size:13.5px;margin:14px 0 4px}
+.mod .head p{margin:4px 0 0;color:var(--muted);font-size:13.5px}
+.m-mut,.mod .mut{color:var(--muted);font-size:12.5px}
+.m-intro,.m-card,.m-sdp{border:1px solid var(--line);border-radius:10px;background:#fff;box-shadow:0 1px 2px rgba(20,22,26,.04),0 6px 18px rgba(20,22,26,.05)}
+.m-intro{margin-top:16px;padding:16px 18px;border-top:3px solid #2F7DE1}
+.m-count{margin-top:12px;font-size:13px}.m-count .num{font-size:22px}
+.m-bar{height:8px;background:var(--track);border-radius:4px;overflow:hidden;margin-top:8px}.m-bar>span{display:block;height:100%;background:var(--good);transition:width .3s}
+.m-blk{margin-top:26px}
+.m-card{overflow:hidden}
+.m-ch{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap;padding:12px 16px;background:#F6F7F9}
+.m-sub{font-size:12.5px;color:var(--muted)}
+.m-badge{font-size:12px;font-weight:600;padding:4px 12px;border-radius:99px;border:1.5px solid #CBD0D8;color:var(--muted)}.m-badge.ok{background:var(--good);border-color:var(--good);color:#fff}
+.m-list{list-style:none;margin:0;padding:4px 16px 8px}.m-list li{border-top:1px solid var(--line)}.m-list li:first-child{border-top:0}
+.m-row{display:flex;gap:12px;align-items:center;padding:11px 0;cursor:pointer;min-height:48px}
+.m-row input{position:absolute;opacity:0;width:1px;height:1px}
+.m-tx{flex:1;min-width:0}.m-tx small{display:block;color:var(--muted);font-size:12px}
+.m-tag{flex:none;font-size:12.5px;font-weight:600;padding:6px 14px;border-radius:99px;border:1.5px solid #CBD0D8;color:var(--muted);min-height:32px;display:inline-flex;align-items:center}
+.m-row input:checked~.m-tag{background:var(--good);border-color:var(--good);color:#fff}.m-row input:checked~.m-tx{color:var(--muted)}
+.m-row input:focus-visible~.m-tag{outline:2px solid var(--now);outline-offset:2px}
+.mod textarea,.mod input[type=text]{width:100%;font:inherit;border:1px solid var(--line);border-radius:8px;padding:10px 12px;background:#fff;color:var(--ink)}
+.mod textarea{resize:vertical;min-height:80px}.mod input:disabled{background:#F6F7F9}
+.m-l{display:block;font-size:12.5px;color:var(--muted)}.m-l input{margin-top:4px;font-size:14px}
+.m-stars{display:flex;gap:4px;margin-bottom:10px}.st{all:unset;cursor:pointer;font-size:34px;line-height:1;color:#D5D9E0;padding:2px 4px;border-radius:6px}.st.on{color:#F5B301}.st:focus-visible{outline:2px solid var(--now)}
+.m-act{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.mod .m-act button,.mod button.m-sec{font:inherit;font-weight:600;border:1.5px solid var(--ink);background:#fff;color:var(--ink);border-radius:8px;padding:11px 18px;min-height:44px;cursor:pointer}
+.mod .m-act button.pri{background:var(--now);border-color:var(--now);color:#14161A}.mod button:disabled{opacity:.5;cursor:not-allowed}
+.mod button.m-sec{margin-top:8px;min-height:36px;padding:6px 14px;font-weight:500}
+.m-note{font-size:12.5px;color:var(--muted)}
+.m-doc{max-height:420px;overflow:auto;margin:0 16px;padding:12px 16px;border:1px solid var(--line);border-radius:8px;font-size:13.5px}.m-doc p{margin:6px 0}.m-t{text-align:center;font-size:14px;margin:4px 0 10px}
+.m-warn{margin:12px 16px 0;border:1px solid #F5B301;border-left-width:4px;border-radius:8px;padding:10px 14px;background:#FFFBEB;font-size:13.5px}
+.m-form{padding:6px 16px 4px}.m-row2{display:flex;gap:10px;flex-wrap:wrap}.m-row2>*{flex:1 1 200px}
+.m-opts{display:flex;gap:18px;margin-top:6px;color:var(--ink);font-size:14px}.m-opts label{display:inline-flex;gap:6px;align-items:center;min-height:36px}
+.m-sig{margin-top:12px}.m-h{font-size:12.5px;color:var(--muted);margin-bottom:6px}
+.m-pad{width:100%;max-width:640px;height:auto;aspect-ratio:640/200;border:1.5px dashed #9AA1AD;border-radius:8px;background:#fff;touch-action:none;display:block}
+.m-acepto{display:flex;gap:10px;align-items:flex-start;margin-top:12px;font-size:13.5px}.m-acepto input{margin-top:3px;width:18px;height:18px}
+.fgrid{display:flex;gap:24px;flex-wrap:wrap;margin:14px 16px 0}.fgrid>div{flex:1 1 240px}.fh{font-weight:700;margin-bottom:6px}
+.fimg{height:70px;max-width:100%;display:block;border-bottom:1px solid var(--ink);margin-bottom:6px}.fline{height:70px;border-bottom:1px solid var(--ink);margin-bottom:6px}
+.m-card .m-act{padding:14px 16px 16px}
+.m-sdp{padding:18px;font-size:13.5px;line-height:1.5}.sdp-top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}.sdp-h{font-size:18px;margin:10px 0 4px;text-align:center}
+table.m-tb{border-collapse:collapse;width:100%;margin:10px 0}.m-tb th,.m-tb td{border:1px solid #D5D9E0;padding:8px 10px;vertical-align:top}.m-tb th{background:#F6F7F9;text-align:left;font-size:12px}.m-tb .r{text-align:right;white-space:nowrap}.m-tb .c{text-align:center}
+.m-d{border:1px solid var(--line);border-radius:10px;background:#fff;overflow:hidden}
+.m-d summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:14px 16px;min-height:48px;background:#F6F7F9;font-weight:400}
+.m-d summary::before{display:none}.m-d summary::after{content:'\25B8';order:-1;margin-right:8px;transition:transform .15s}.m-d[open] summary::after{transform:rotate(90deg)}
+.m-d summary{justify-content:flex-start}.m-d summary .m-s{flex:1;min-width:0}.m-d summary .m-m{font-size:12.5px;color:var(--good);font-weight:600}
+.m-d .m-sdp{border:0;box-shadow:none;border-top:1px solid var(--line);border-radius:0}
+</style>
+
+<div class="hero"><div class="hero-in">
+  <div class="brand"><svg class="logo" viewBox="600 580 1900 1670" role="img" aria-label="Moodulart"><g transform="translate(0.000000,3000.000000) scale(0.100000,-0.100000)" fill="currentColor" stroke="none"> <path d="M9426 23855 c-4 -14 -18 -50 -31 -80 -14 -29 -25 -56 -25 -59 0 -3 -11 -29 -24 -58 -14 -30 -34 -76 -45 -104 -11 -29 -29 -71 -40 -95 -30 -65 -291 -678 -291 -683 0 -3 -13 -33 -29 -68 -16 -35 -46 -103 -66 -153 -20 -49 -43 -103 -50 -120 -8 -16 -62 -142 -120 -280 -58 -137 -112 -263 -120 -280 -7 -16 -37 -86 -65 -155 -29 -69 -60 -143 -70 -165 -10 -22 -50 -116 -90 -210 -40 -93 -80 -188 -90 -210 -10 -22 -41 -96 -70 -165 -28 -69 -58 -138 -65 -155 -8 -16 -62 -142 -120 -280 -58 -137 -112 -263 -120 -280 -7 -16 -25 -59 -40 -95 -15 -36 -35 -83 -45 -105 -10 -22 -62 -143 -115 -270 -54 -126 -106 -248 -116 -271 -10 -22 -27 -63 -38 -91 -19 -48 -35 -85 -87 -201 -13 -29 -24 -54 -24 -57 0 -4 -257 -610 -285 -670 -7 -16 -25 -59 -40 -95 -15 -36 -33 -78 -40 -95 -8 -16 -62 -142 -120 -280 -58 -137 -112 -263 -119 -280 -8 -16 -26 -59 -41 -95 -15 -36 -33 -78 -40 -95 -8 -16 -39 -91 -71 -165 -31 -74 -64 -153 -74 -175 -10 -22 -62 -143 -115 -270 -54 -126 -105 -248 -115 -270 -10 -22 -30 -69 -45 -105 -15 -36 -40 -93 -56 -128 l-29 -63 0 -2350 0 -2349 2378 0 2377 0 19 48 c27 65 224 530 240 567 8 17 26 59 41 95 15 36 35 83 45 105 10 22 41 96 70 165 29 69 60 143 70 165 10 22 30 69 45 105 15 36 35 83 45 105 10 22 30 69 45 105 15 36 35 83 45 105 10 22 41 96 70 165 29 69 60 143 70 165 10 22 30 69 45 105 15 36 35 83 45 105 10 22 30 69 45 105 32 77 46 110 73 170 11 25 41 97 67 160 26 63 55 133 65 155 10 22 30 69 45 105 15 36 35 83 45 105 10 22 30 69 45 105 15 36 33 79 40 95 8 17 39 91 71 165 31 74 66 158 79 185 12 28 44 103 71 169 l49 119 3 -1872 2 -1871 2346 2 2346 3 29 70 c16 39 36 84 43 100 8 17 26 59 41 95 15 36 33 79 40 95 8 17 39 91 71 165 31 74 64 153 74 175 10 22 30 69 45 105 15 36 35 83 45 105 10 22 30 69 45 105 15 36 33 79 40 95 8 17 39 91 71 165 31 74 64 153 74 175 10 22 62 144 115 270 54 127 105 248 115 270 10 22 30 69 45 105 15 36 35 84 46 106 10 23 39 93 65 155 25 63 57 136 69 164 13 27 87 201 165 385 78 184 150 353 160 375 10 22 34 81 55 130 20 50 47 113 59 140 12 28 36 81 52 120 l29 70 3 -1873 2 -1872 2370 0 c1585 0 2370 3 2370 10 0 8 181 441 220 525 13 29 63 147 105 250 20 50 45 108 55 130 10 22 41 96 70 165 29 69 60 143 70 165 10 22 46 108 80 190 34 83 70 168 80 190 10 22 35 81 55 130 21 50 45 108 55 130 10 22 41 96 70 165 29 69 60 143 70 165 10 22 44 103 75 180 32 77 62 144 66 149 9 10 13 4888 5 4897 -2 2 -1058 3 -2345 1 l-2341 -2 -19 -43 c-10 -23 -31 -71 -46 -107 -15 -36 -33 -78 -41 -95 -7 -16 -58 -136 -113 -265 l-100 -235 -1 1967 0 1968 -22 5 c-13 3 -1071 4 -2353 3 l-2330 -3 -27 -55 c-15 -30 -75 -167 -133 -305 -59 -137 -124 -293 -147 -345 -22 -52 -47 -110 -54 -127 -8 -18 -20 -48 -28 -65 -8 -18 -78 -184 -156 -368 -78 -184 -150 -353 -160 -375 -10 -22 -61 -143 -115 -270 -53 -126 -101 -234 -106 -239 -5 -6 -9 753 -9 1852 l0 1862 -2309 0 -2309 0 -6 -25z"/> <path d="M15357 10743 c-4 -3 -7 -278 -7 -611 l0 -604 -56 51 c-292 267 -852 189 -1113 -155 -115 -152 -170 -312 -178 -519 -6 -152 6 -243 48 -370 43 -129 101 -225 198 -327 172 -182 373 -259 635 -245 176 9 324 72 424 181 l41 45 3 -87 3 -87 278 -3 277 -2 0 1370 0 1370 -273 0 c-151 0 -277 -3 -280 -7z m-283 -1498 c85 -18 138 -48 200 -114 58 -63 93 -136 105 -222 22 -159 -37 -308 -152 -384 -188 -125 -404 -103 -552 56 -206 223 -90 600 205 665 74 17 112 16 194 -1z"/> <path d="M18695 10738 c-3 -7 -4 -623 -3 -1368 l3 -1355 278 -3 277 -2 0 1370 0 1370 -275 0 c-211 0 -277 -3 -280 -12z"/> <path d="M23777 10223 c-4 -3 -7 -125 -7 -270 l0 -263 -90 0 -90 0 0 -225 0 -225 90 0 90 0 2 -612 3 -613 278 -3 277 -2 0 615 0 615 165 0 165 0 0 225 0 225 -165 0 -165 0 0 270 0 270 -273 0 c-151 0 -277 -3 -280 -7z"/> <path d="M10197 9724 c-470 -73 -787 -425 -787 -874 0 -330 181 -629 468 -774 319 -161 770 -151 1078 25 345 197 507 629 382 1019 -46 145 -122 264 -231 366 -215 200 -565 292 -910 238z m381 -498 c81 -38 171 -131 203 -213 19 -47 23 -77 23 -163 0 -86 -4 -116 -23 -163 -32 -82 -121 -175 -203 -213 -58 -27 -72 -29 -183 -29 -116 0 -123 1 -187 33 -84 41 -167 128 -199 209 -19 47 -23 77 -23 163 0 134 22 195 102 281 92 100 169 130 322 126 91 -2 114 -7 168 -31z"/> <path d="M12487 9724 c-470 -73 -787 -425 -787 -874 0 -330 181 -629 468 -774 319 -161 770 -151 1078 25 345 197 507 629 382 1019 -46 145 -122 264 -231 366 -215 200 -565 292 -910 238z m381 -498 c81 -38 171 -131 203 -213 19 -47 23 -77 23 -163 0 -86 -4 -116 -23 -163 -32 -82 -121 -175 -203 -213 -58 -27 -72 -29 -183 -29 -116 0 -123 1 -187 33 -84 41 -167 128 -199 209 -19 47 -23 77 -23 163 0 134 22 195 102 281 92 100 169 130 322 126 91 -2 114 -7 168 -31z"/> <path d="M20364 9729 c-348 -58 -598 -313 -676 -689 -26 -126 -21 -337 11 -450 66 -229 231 -435 433 -540 104 -55 207 -80 353 -87 208 -9 354 39 470 156 l60 61 5 -83 5 -82 278 -3 277 -2 0 840 0 840 -277 -2 -278 -3 -3 -78 -3 -78 -55 50 c-69 64 -196 126 -296 146 -82 16 -221 18 -304 4z m367 -483 c223 -48 349 -229 318 -456 -31 -220 -237 -375 -453 -342 -175 28 -299 135 -341 297 -60 232 74 451 305 501 73 16 93 16 171 0z"/> <path d="M7124 9715 c-86 -19 -178 -68 -245 -132 l-58 -55 -3 78 -3 79 -277 3 -278 2 0 -840 0 -840 278 2 277 3 5 500 c6 519 7 531 51 616 24 48 89 103 138 117 134 41 259 -12 312 -131 l24 -52 5 -525 5 -525 278 -3 277 -2 0 457 c0 485 5 550 47 640 63 135 214 191 342 127 56 -28 99 -82 123 -154 8 -24 14 -194 17 -550 l6 -515 278 -3 278 -2 -4 617 c-4 679 -2 661 -68 799 -92 194 -305 304 -586 304 -171 -1 -328 -61 -449 -173 -38 -36 -76 -76 -83 -91 -8 -14 -17 -26 -20 -26 -3 0 -17 20 -30 45 -34 64 -129 151 -204 186 -121 56 -295 74 -433 44z"/> <path d="M22993 9715 c-109 -24 -211 -92 -294 -198 l-38 -48 -3 108 -3 108 -277 3 -278 2 0 -840 0 -840 278 2 277 3 6 435 c4 290 10 450 18 479 35 129 107 223 209 273 62 31 73 33 167 32 82 0 112 -5 168 -26 37 -14 69 -22 72 -18 8 14 35 504 28 511 -31 28 -226 37 -330 14z"/> <path d="M16432 9103 c4 -649 3 -637 71 -773 38 -78 155 -199 240 -249 126 -74 336 -121 544 -121 210 0 365 31 513 102 110 53 239 177 288 279 66 137 67 142 67 774 l0 570 -277 3 -278 2 0 -493 c0 -539 -3 -573 -58 -651 -15 -21 -51 -53 -81 -69 -46 -26 -68 -32 -140 -35 -102 -5 -152 7 -217 51 -36 23 -57 48 -79 91 l-30 60 -5 520 -5 521 -278 3 -278 2 3 -587z"/> </g></svg><div class="eyebrow">Seguimiento de tu proyecto</div></div>
+  <h1 id="proj"></h1>
+  <div class="hero-grid">
+    <div class="ring" id="ring" role="img"></div>
+    <div class="facts" id="facts"></div>
+  </div>
+</div></div>
+
+<div class="mtabs" role="tablist" aria-label="Secciones de tu panel">
+  <button type="button" role="tab" id="mt-seg" aria-selected="true" data-t="seg">Seguimiento</button>
+  <button type="button" role="tab" id="mt-con" aria-selected="false" data-t="con">Contrato</button>
+  <button type="button" role="tab" id="mt-act" aria-selected="false" data-t="act">Acta de entrega</button>
+  <button type="button" role="tab" id="mt-rec" aria-selected="false" data-t="rec">Recibo de pago</button>
+</div>
+<div class="wrap">
+ <div class="mpane" id="p-con" hidden><div class="mod" id="m-con"></div></div>
+ <div class="mpane" id="p-act" hidden><div class="mod" id="m-act"></div></div>
+ <div class="mpane" id="p-rec" hidden><div class="mod" id="m-rec"></div></div>
+ <div class="mpane" id="p-seg">
+  <section><h2>Lo que sigue</h2>
+    <div class="panel next" id="next"></div>
+  </section>
+
+  <section><h2>Etapas del proyecto <small id="phsub"></small></h2>
+    <div class="panel">
+      <div class="phases" id="phases"></div>
+      <div class="legend">
+        <span><i style="background:var(--done)"></i>Completado</span>
+        <span><i style="background:var(--now)"></i>Etapa en curso</span>
+        <span><i style="background:var(--track)"></i>Por hacer</span>
+      </div>
+    </div>
+  </section>
+
+  <section><h2>Tiempo y fechas clave <small id="tsub"></small></h2>
+    <div class="panel" id="time"></div>
+  </section>
+
+  <section id="paysec" hidden><h2>Tus pagos <small id="paysub"></small></h2>
+    <div class="pays" id="pays"></div>
+  </section>
+
+  <section><h2>Detalle paso a paso</h2>
+    <div class="panel" id="detail"></div>
+  </section>
+
+  <div class="foot">
+    <span id="stamp"></span>
+    <span>Este enlace es solo tuyo. Se actualiza cada vez que Moodulart avanza un paso de tu proyecto.</span>
+  </div>
+ </div>
+</div>
+
+<script type="text/plain" id="tpl-mod">
+/* ===== Módulos fijos del panel de cada cliente de Moodulart =====
+   Contrato con firma digital, Acta de entrega y Recibo de pago (con la solicitud de pago).
+   Se mete en TODA plantilla de panel de cliente. Los datos salen de una configuración (cfg), nunca van escritos aquí.
+   cfg = {slug, corto, cliente, ubicacion, proyectos:[{id,nombre,sub,garantia,items:[[titulo,detalle?]],total,desc,
+          pays:[{lab,amt,ok,det,fecha,nota}], contrato:{direccion,telefono,correo,cotNum,cotFecha,plazo,repNombre,repDoc,firmaMoodulart}}]}
+   Lo que falte en cfg se muestra entre corchetes y bloquea la firma: no se inventa nada. */
+const Modulos=(()=>{
+const MES=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fm=n=>n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+const BANK=(window.__DATOS__||{}).banco||'Escríbenos y te los enviamos.';
+const pad2=n=>String(n).padStart(2,'0');
+const hoy=()=>new Date();
+const fechaL=d=>d.getDate()+' de '+MES[d.getMonth()]+' de '+d.getFullYear();
+let C=null,S={},roots={};
+
+/* ---------- estado (solo en el navegador de quien abre el panel) ---------- */
+const key=()=>'modulos-'+C.slug+'-v1';
+function load(){try{S=JSON.parse(localStorage.getItem(key())||'{}')||{}}catch(e){S={}}S.chk=S.chk||{};S.firma=S.firma||{};S.camp=S.camp||{};S.obs=S.obs||'';S.stars=S.stars||0;S.resena=S.resena||'';S.nombre=S.nombre||C.cliente}
+const save=()=>{try{localStorage.setItem(key(),JSON.stringify(S))}catch(e){}};
+const P=id=>C.proyectos.find(p=>p.id===id);
+const isOn=(id,i)=>!!(S.chk[id]&&S.chk[id][i]);
+const camp=id=>(S.camp[id]=S.camp[id]||{});
+
+/* ---------- contrato ---------- */
+const B=v=>v||null;
+function datos(p){
+  const c=p.contrato||{},k=camp(p.id),t=p.total;
+  const f=[];
+  const need=(v,n)=>{if(!v)f.push(n);return v||'['+n+']'};
+  const r={
+    rep:c.repNombre||'Carlos Julio Huerta Vizcaya',
+    repDoc:c.repDoc||'',
+    cliente:C.cliente,
+    dir:need(c.direccion||C.ubicacion,'dirección del cliente'),
+    tel:c.telefono||k.tel||'',
+    correo:c.correo||k.correo||'',
+    proyecto:need(p.desc||p.nombre,'descripción del proyecto'),
+    cotNum:need(c.cotNum,'número de cotización'),
+    cotFecha:need(c.cotFecha,'fecha de la cotización'),
+    plazo:need(c.plazo,'plazo en semanas'),
+    total:t?('$ '+fm(t)):need('', 'valor total'),
+    gar:need(p.garantia,'garantía')
+  };
+  return {r,falta:f};
+}
+function pagosTxt(p){
+  if(!p.pays||!p.pays.length)return '<p>[esquema de pago]</p>';
+  const nm=['Primer pago','Segundo pago','Tercer pago','Cuarto pago'];
+  return p.pays.map((y,i)=>{const last=i===p.pays.length-1&&p.pays.length>1;const pc=p.total?Math.round(y.amt/p.total*10000)/100:null;
+    return '<p><b>'+(last?'Pago final':nm[i]||('Pago '+(i+1)))+':</b> '+(pc!=null?pc+' % - ':'')+'$ '+fm(y.amt)+(y.det?' - '+esc(y.det.charAt(0).toLowerCase()+y.det.slice(1)):'')+(y.ok&&y.fecha?' (pagado el '+esc(y.fecha)+')':'')+'</p>'}).join('');
+}
+/* Cláusulas del acuerdo (texto del Acuerdo de proyecto de Moodulart). Cada una: [título, [párrafos HTML]] */
+function clausulas(p,d){
+  const r=d.r;
+  return [
+   ['PRIMERA. EL PROYECTO',['MOODULART realizará para EL CLIENTE '+esc(r.proyecto)+', descrito en la cotización aprobada número '+esc(r.cotNum)+' del '+esc(r.cotFecha)+', y en los planos, renders, fichas técnicas y especificaciones que EL CLIENTE apruebe. Lo que no esté en esos documentos se cotiza aparte, como se explica en la cláusula Séptima.']],
+   ['SEGUNDA. DOCUMENTOS DEL ACUERDO',['Forman parte de este acuerdo, y se guardan en la carpeta compartida del proyecto: 1. La cotización aprobada. 2. Los planos, renders o diseños aprobados. 3. Las especificaciones de materiales, colores y acabados. 4. Las órdenes de cambio que se aprueben durante el proyecto. 5. Los comprobantes de pago. 6. El documento de garantía y el acta de entrega.','Si hay diferencias entre documentos, vale la versión más reciente aprobada por ambas partes por escrito.']],
+   ['TERCERA. PERSONA AUTORIZADA Y COMUNICACIÓN',['Para que todo fluya, EL CLIENTE designa a una persona que coordina el proyecto con MOODULART. Si no designa a otra, es EL CLIENTE mismo.','1. La persona autorizada puede revisar y aprobar diseños, medidas, materiales, colores, acabados y cambios, y coordinar visitas, entregas e instalación.','2. Sus indicaciones, enviadas por correo o mensaje escrito, valen como indicaciones de EL CLIENTE.','3. Las indicaciones de familiares, administradores del inmueble, contratistas u otras personas no designadas no cambian por sí solas el alcance, el valor ni el plazo. Antes de actuar, MOODULART las confirma con la persona autorizada.','4. Para cambiar a la persona autorizada, EL CLIENTE lo avisa por escrito con los datos de la nueva persona.','5. Los medios válidos de comunicación son el correo electrónico y los mensajes escritos de WhatsApp o de texto. Las aprobaciones por esos medios quedan como constancia.']],
+   ['CUARTA. DISEÑO, MEDIDAS Y APROBACIONES',['1. Antes de fabricar o de pintar, EL CLIENTE revisa y aprueba el diseño, las medidas, los materiales, los colores y los acabados. Los colores y acabados aprobados quedan registrados en el Anexo 3.','2. Las medidas son las que MOODULART toma en sitio o las que EL CLIENTE aprueba. Los espacios existentes pueden tener desniveles, paredes fuera de escuadra u otras condiciones propias de una construcción, y MOODULART trabaja con las medidas y condiciones reales que encuentra.','3. Cuando las medidas dependen de trabajos de terceros (pisos, paredes, electricidad u otros), MOODULART puede esperar a que terminen antes de confirmarlas.','4. Los acabados pintados pueden tener variaciones razonables por la iluminación, la superficie, el lote de pintura o las condiciones ambientales. Si el acabado corresponde a lo aprobado, no se considera un defecto.','5. Una vez aprobado el diseño y empezadas las compras o el trabajo, cualquier cambio se maneja como se explica en la cláusula Séptima.']],
+   ['QUINTA. EL ÁREA DE TRABAJO Y EL ACCESO',['1. EL CLIENTE se asegura de que el área esté lista y accesible para trabajar o instalar, e informa con tiempo las condiciones del inmueble: horarios, ascensores, estacionamientos, permisos de la administración y requisitos del PH.','2. A menos que esté en la cotización, el proyecto no incluye albañilería, resanes mayores, nivelación de pisos, trabajos eléctricos o de plomería, demoliciones ni retiro de mobiliario existente.','3. Si el área no está lista, MOODULART reprograma con EL CLIENTE. Las visitas improductivas o reprogramaciones por condiciones no informadas pueden cotizarse por separado.']],
+   ['SEXTA. PLAZO',['1. El plazo estimado es de '+esc(r.plazo)+(/d[ií]a|semana|mes|\[/i.test(r.plazo)?'':' semanas')+'.','2. Empieza a contarse cuando se cumplen las condiciones para arrancar: firma de este acuerdo, pago del primer hito, aprobación de diseño, colores y acabados, y confirmación de medidas.','3. El plazo se ajusta de buena fe cuando hay cambios pedidos por EL CLIENTE, demoras en aprobaciones, respuestas, pagos o acceso, trabajos pendientes de terceros, retrasos de proveedores o de transporte, o fuerza mayor. MOODULART mantiene informado a EL CLIENTE de cualquier ajuste.']],
+   ['SÉPTIMA. CAMBIOS Y TRABAJOS ADICIONALES',['Es normal que durante un proyecto surjan ideas nuevas. Para cuidar el resultado y el presupuesto, lo manejamos así:','1. Todo lo que no esté en la cotización original es un trabajo adicional.','2. MOODULART lo cotiza y lo ejecuta cuando EL CLIENTE aprueba por escrito el nuevo valor y las condiciones, por cotización, orden de cambio, correo o mensaje.','3. Un cambio puede implicar costos de materiales, mano de obra, fabricación, transporte o instalación, y ajustes de plazo. MOODULART lo explica antes de hacerlo para que no haya sorpresas.','4. Los cambios los aprueba únicamente EL CLIENTE o su persona autorizada.']],
+   ['OCTAVA. VALOR Y FORMA DE PAGO',['<b>TOTAL:</b> '+esc(r.total)+' (dólares de los Estados Unidos de América)','El pago se hace en estos momentos:',pagosTxt(p),'1. MOODULART empieza cada etapa cuando se recibe el pago que le corresponde. Los pagos se hacen por los medios que MOODULART autorice y se entrega la factura o el recibo que corresponda conforme a la ley.','2. El valor de este acuerdo no incluye ITBMS. Si llegara a corresponder, MOODULART lo informa antes de facturar.','3. Un retraso en un pago puede mover el calendario. Pausar una etapa por falta de pago no es un incumplimiento de MOODULART, y entregar o instalar no significa renunciar al saldo pendiente.','4. Cualquier otro esquema de pago consta en la cotización aprobada.']],
+   ['NOVENA. SI EL PROYECTO SE CANCELA',['Como los proyectos de MOODULART se hacen a la medida, desde la aprobación y el primer pago MOODULART puede comprar materiales, fabricar piezas o contratar servicios para EL CLIENTE. Si EL CLIENTE decide cancelar, MOODULART revisa con él los gastos y compromisos ya asumidos (materiales comprados, piezas fabricadas o procesadas, mano de obra ejecutada, servicios de terceros, transporte, diseño y preparación). El monto a devolver, si lo hay, es el recibido menos esos gastos, conforme a la ley. Si los gastos igualan o superan lo recibido, no queda saldo para devolver. Mientras más avanzado esté el proyecto, mayor es la parte ya comprometida.']],
+   ['DÉCIMA. ENTREGA, REVISIÓN Y GARANTÍA',['1. MOODULART entrega o instala cuando el trabajo está listo, el área preparada, los pagos al día y el acceso asegurado. Puede hacer ajustes menores durante la instalación para adaptarse a las condiciones reales del espacio.','2. Al terminar, EL CLIENTE revisa el trabajo y comunica sus observaciones al momento de la entrega o dentro de un plazo razonable. MOODULART atiende las que le corresponden. Las observaciones menores que no impiden el uso normal no suspenden pagos que no estén relacionados con ellas.','3. MOODULART respalda su trabajo con una garantía de '+esc(r.gar)+' sobre defectos de fabricación o de ejecución atribuibles a MOODULART, según el documento de garantía del Anexo 4.','4. La garantía no cubre golpes, uso incorrecto, humedad o filtraciones, reparaciones o modificaciones de terceros, productos de limpieza inadecuados, problemas del inmueble ni el desgaste normal.','5. Los componentes de otros fabricantes (herrajes, electrodomésticos, iluminación, vidrios, piedras u otros) tienen la garantía de su fabricante. MOODULART responde por instalar correctamente los que haya contratado instalar.']],
+   ['UNDÉCIMA. TRABAJOS DE TERCEROS',['MOODULART no responde por daños, retrasos o fallas causados únicamente por trabajos de terceros, como albañilería, electricidad, plomería, pisos, techos o paredes. Si esos trabajos afectan el proyecto, MOODULART se lo comunica a EL CLIENTE y, si procede, cotiza la solución.']],
+   ['DUODÉCIMA. FOTOGRAFÍAS, PORTAFOLIO Y DISEÑOS',['1. MOODULART quisiera fotografiar el proyecto terminado para su portafolio y redes sociales, cuidando no mostrar datos personales ni el domicilio. EL CLIENTE autoriza el uso de las fotografías: <b>'+fotosTxt(p)+'</b>.','2. Los diseños, renders, planos y soluciones técnicas de MOODULART son parte de su trabajo profesional. La aprobación del diseño autoriza a fabricar este proyecto y no transfiere archivos editables ni procesos internos.']],
+   ['DECIMOTERCERA. LO QUE NOS AYUDA DE EL CLIENTE',['Para que el proyecto salga como lo soñamos, EL CLIENTE nos ayuda con lo siguiente: 1. Dar información correcta y revisar y aprobar a tiempo diseños, colores y materiales. 2. Responder oportunamente y hacer los pagos en las fechas acordadas. 3. Asegurar el acceso al inmueble y tener el área lista. 4. Informar las restricciones del inmueble y tramitar los permisos que le correspondan. 5. Avisar cuanto antes cualquier cambio importante.']],
+   ['DECIMOCUARTA. FUERZA MAYOR',['Ninguna parte es responsable por retrasos causados por hechos fuera de su control razonable, como desastres naturales, incendios, inundaciones, interrupciones generales de servicios, restricciones de la autoridad, conflictos laborales, problemas graves de transporte, escasez extraordinaria de materiales o pandemias. Si ocurre uno, las partes acuerdan de buena fe un nuevo calendario.']],
+   ['DECIMOQUINTA. LEGISLACIÓN APLICABLE Y DISPOSICIONES GENERALES',['1. Este acuerdo se rige por las leyes de la República de Panamá y no limita derechos que la ley panameña declare irrenunciables.','2. Las partes procuran resolver cualquier diferencia primero de manera directa y de buena fe. Si no lo logran, acuden a los mecanismos de mediación, conciliación, administrativos o judiciales que correspondan.','3. Este acuerdo y sus anexos reúnen todo lo convenido y reemplazan acuerdos verbales anteriores. Los cambios sustanciales se hacen por escrito y aceptados por ambas partes.','4. Si alguna parte de este acuerdo no pudiera aplicarse, el resto sigue vigente.','Con su firma, EL CLIENTE y MOODULART confirman que leyeron este acuerdo, lo entienden, revisaron la cotización, el diseño, los materiales, los colores y los acabados, y aceptan la forma de pago. Se comprometen a trabajar juntos para que el proyecto sea un éxito.']],
+   ['ANEXOS',['Anexo 1. Cotización o propuesta comercial aprobada. Número: '+esc(r.cotNum)+'. Fecha: '+esc(r.cotFecha)+'. Anexo 2. Diseño aprobado: planos, renders o dibujos técnicos. Anexo 3. Aprobación de materiales, colores y acabados, incluidos los de los elementos pintados. Anexo 4. Condiciones de garantía: período, alcance y exclusiones. Anexo 5. Órdenes de cambio: registro de cualquier modificación pedida después de la aprobación. Anexo 6. Acta de entrega y aceptación, con las observaciones pendientes si las hay.']]
+  ];
+}
+function fotosTxt(p){const f=camp(p.id).fotos;return f==='si'?'SÍ':f==='no'?'NO':'[SÍ / NO]'}
+function partes(p,d){
+  const r=d.r;
+  return '<p>Entre los suscritos: <b>MOODULART</b>, representada por <b>'+esc(r.rep.toUpperCase())+'</b>'+(r.repDoc?', con documento de identidad '+esc(r.repDoc):'')+', en adelante <b>“MOODULART”</b>, y por la otra parte <b>EL CLIENTE: '+esc(r.cliente)+'</b>, con dirección en '+esc(r.dir)+(r.tel?', teléfono '+esc(r.tel):'')+(r.correo?', correo electrónico '+esc(r.correo):'')+', en adelante <b>“EL CLIENTE”</b>.</p><p>Ambos acuerdan trabajar juntos en el proyecto <b>'+esc(p.nombre)+'</b>, con un propósito común: <b>que el resultado cumpla lo que EL CLIENTE imaginó y que el camino hasta lograrlo sea claro y tranquilo para todos</b>. Para lograrlo, acuerdan lo siguiente:</p>';
+}
+function clausHtml(p,d){return clausulas(p,d).map(c=>'<h4>'+c[0]+'</h4>'+c[1].map(x=>x.startsWith('<')?x:'<p>'+x+'</p>').join('')).join('')}
+function firmasBloque(p,d,f){
+  const r=d.r,k=camp(p.id);
+  const cli=f?`<img class="fimg" src="${f.img}" alt="Firma de ${esc(f.nombre)}"><div><b>${esc(f.nombre)}</b><br>Cédula o RUC: ${esc(f.doc)}<br>Fecha: ${esc(f.fecha)}</div>`:`<div class="fline"></div><div><b>${esc(r.cliente)}</b><br>Cédula o RUC: ${esc(k.doc||'____________')}<br>Fecha: ____________</div>`;
+  const m=p.contrato&&p.contrato.firmaMoodulart?`<img class="fimg" src="${p.contrato.firmaMoodulart}" alt="Firma de MOODULART">`:'<div class="fline"></div>';
+  return `<div class="fgrid"><div><div class="fh">EL CLIENTE</div>${cli}</div><div><div class="fh">MOODULART</div>${m}<div><b>${esc(r.rep)}</b>${r.repDoc?'<br>'+esc(r.repDoc):''}<br>Representante<br>Fecha: ${f&&p.contrato&&p.contrato.firmaMoodulart?esc(f.fecha):'____________'}</div></div></div>`;
+}
+function renderContrato(){
+  const R=roots.contrato;if(!R)return;
+  R.innerHTML=`<div class="head"><h1>Contrato</h1><p>${esc(C.cliente)}${C.ubicacion?' · '+esc(C.ubicacion):''}</p></div>
+  <div class="m-intro">Lee tu acuerdo con calma. Cuando estés conforme, completa tus datos, dibuja tu firma y pulsa <b>Firmar contrato</b>. Puedes imprimirlo o guardarlo en PDF cuando quieras, firmado o no.</div>`+
+  C.proyectos.map(p=>{
+    const d=datos(p),f=S.firma[p.id],k=camp(p.id);
+    const faltaCli=[];if(!f){if(!k.doc)faltaCli.push('tu cédula o RUC');if(!d.r.correo)faltaCli.push('tu correo');if(!d.r.tel)faltaCli.push('tu teléfono');if(!k.fotos)faltaCli.push('si autorizas las fotografías');if(!k.acepto)faltaCli.push('marcar que leíste y aceptas');}
+    const bloq=d.falta.length>0;
+    return `<section class="m-blk" data-p="${p.id}"><div class="m-card"><div class="m-ch"><h3>${esc(p.nombre)}</h3><span class="m-badge ${f?'ok':''}">${f?'Firmado el '+esc(f.fecha):'Pendiente de firma'}</span></div>
+     ${bloq?`<div class="m-warn"><b>Moodulart completa estos datos antes de pedirte la firma:</b> ${d.falta.map(esc).join(', ')}.</div>`:''}
+     <div class="m-doc"><h3 class="m-t">ACUERDO DE PROYECTO ENTRE MOODULART Y EL CLIENTE</h3>${partes(p,d)}${clausHtml(p,d)}</div>
+     <div class="m-form">
+      <h4>Tus datos</h4>
+      <div class="m-row"><label class="m-l">Cédula o RUC<input data-f="doc" type="text" maxlength="40" value="${esc(f?f.doc:k.doc||'')}" ${f?'disabled':''}></label>
+      ${d.r.correo&&!k.correo?'':`<label class="m-l">Correo electrónico<input data-f="correo" type="text" maxlength="80" value="${esc(k.correo||'')}" ${f?'disabled':''}></label>`}
+      ${d.r.tel&&!k.tel?'':`<label class="m-l">Teléfono<input data-f="tel" type="text" maxlength="30" value="${esc(k.tel||'')}" ${f?'disabled':''}></label>`}</div>
+      <div class="m-l" style="margin-top:10px">¿Autorizas el uso de fotografías del proyecto terminado en el portafolio de Moodulart?
+       <div class="m-opts"><label><input type="radio" name="fo-${p.id}" data-f="fotos" value="si" ${k.fotos==='si'?'checked':''} ${f?'disabled':''}> Sí</label><label><input type="radio" name="fo-${p.id}" data-f="fotos" value="no" ${k.fotos==='no'?'checked':''} ${f?'disabled':''}> No</label></div></div>
+      ${f?`<div class="m-sig"><div class="m-h">Tu firma</div><img class="fimg" src="${f.img}" alt="Tu firma"></div>`:`<div class="m-sig"><div class="m-h">Dibuja tu firma con el dedo o el mouse</div><canvas class="m-pad" width="640" height="200" data-pad="${p.id}"></canvas><button type="button" class="m-sec" data-act="limpiar" data-p="${p.id}">Borrar firma</button></div>
+      <label class="m-acepto"><input type="checkbox" data-f="acepto" ${k.acepto?'checked':''}> Leí el acuerdo, lo entiendo y lo acepto con mi firma.</label>`}
+     </div>
+     ${firmasBloque(p,d,f)}
+     <div class="m-act">${f?'':`<button type="button" class="pri" data-act="firmar" data-p="${p.id}" ${bloq?'disabled':''}>Firmar contrato</button>`}<button type="button" data-act="imp" data-p="${p.id}" class="${f?'pri':''}">Imprimir o guardar PDF</button><button type="button" data-act="dl" data-p="${p.id}">Descargar copia</button><span class="m-note" id="cn-${p.id}" role="status">${f?'Guarda el PDF y envíaselo a Moodulart junto con tu confirmación.':(faltaCli.length&&!bloq?'Te falta: '+faltaCli.join(', ')+'.':'')}</span></div></div></section>`}).join('');
+  C.proyectos.forEach(p=>{const cv=R.querySelector('canvas[data-pad="'+p.id+'"]');if(cv)initPad(cv)});
+}
+/* ---------- firma a mano ---------- */
+const pads=new WeakMap();
+function initPad(cv){
+  const g=cv.getContext('2d');g.lineWidth=3;g.lineCap='round';g.strokeStyle='#14161A';
+  const st={drawing:false,any:false};pads.set(cv,st);
+  const pos=e=>{const r=cv.getBoundingClientRect();return [(e.clientX-r.left)*cv.width/r.width,(e.clientY-r.top)*cv.height/r.height]};
+  cv.addEventListener('pointerdown',e=>{e.preventDefault();cv.setPointerCapture&&cv.setPointerCapture(e.pointerId);st.drawing=true;const [x,y]=pos(e);g.beginPath();g.moveTo(x,y);g.lineTo(x+.1,y+.1);g.stroke()});
+  cv.addEventListener('pointermove',e=>{if(!st.drawing)return;e.preventDefault();const [x,y]=pos(e);g.lineTo(x,y);g.stroke();st.any=true});
+  const end=()=>{st.drawing=false};cv.addEventListener('pointerup',end);cv.addEventListener('pointercancel',end);
+}
+function firmar(id){
+  const R=roots.contrato,p=P(id),d=datos(p),k=camp(id),cv=R.querySelector('canvas[data-pad="'+id+'"]'),st=cv&&pads.get(cv);
+  const nt=R.querySelector('#cn-'+id);
+  const falt=[];if(!k.doc)falt.push('tu cédula o RUC');if(!d.r.correo&&!k.correo)falt.push('tu correo');if(!d.r.tel&&!k.tel)falt.push('tu teléfono');if(!k.fotos)falt.push('si autorizas las fotografías');if(!k.acepto)falt.push('marcar que lo aceptas');if(!st||!st.any)falt.push('dibujar tu firma');
+  if(falt.length){nt.textContent='Te falta: '+falt.join(', ')+'.';return}
+  S.firma[id]={nombre:C.cliente,doc:k.doc,fecha:fechaL(hoy()),ts:Date.now(),img:cv.toDataURL('image/png')};save();renderContrato();
+}
+/* ---------- documentos para imprimir o descargar ---------- */
+const DOC_CSS=`body{font-family:Arial,Helvetica,sans-serif;color:#14161A;font-size:11pt;margin:0;padding:24px}h1{font-size:20pt;margin:0 0 4px}h2{font-size:13pt;margin:18px 0 6px}h3{font-size:12pt;margin:12px 0 4px}h4{font-size:11pt;margin:14px 0 4px}.hd{display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #14161A;padding-bottom:10px;margin-bottom:14px}.hd svg{width:90px;height:auto}.mut,.m-t{color:#5F6672}.m-t{text-align:center;color:#14161A}p{line-height:1.45;margin:6px 0}ul{list-style:none;padding:0;margin:4px 0}li{padding:4px 0;border-bottom:1px solid #E8EAEE}li small{color:#5F6672;margin-left:6px}.bx{font-family:monospace;margin-right:8px}table{border-collapse:collapse;width:100%;margin:8px 0}th,td{border:1px solid #999;padding:6px 8px;font-size:10.5pt;vertical-align:top}th{background:#F6F7F9}.r{text-align:right}.c{text-align:center}.sig{margin-top:34px;display:flex;gap:40px}.sig div{flex:1;border-top:1px solid #14161A;padding-top:4px;font-size:10pt}.pb{page-break-before:always}.fgrid{display:flex;gap:40px;margin-top:26px}.fgrid>div{flex:1}.fh{font-weight:700;margin-bottom:6px}.fimg{height:70px;max-width:100%;display:block;border-bottom:1px solid #14161A;margin-bottom:6px}.fline{height:70px;border-bottom:1px solid #14161A;margin-bottom:6px}.sdp-top{display:flex;justify-content:space-between}.sdp-h{text-align:center;font-size:14pt}@page{margin:14mm}`;
+function logo(){const s=document.querySelector('svg.logo, svg.logo-c, svg[aria-label="Moodulart"]');return s?s.outerHTML.replace(/class="[^"]*"/,''):'<b>MOODULART</b>'}
+function contratoDoc(ids){
+  const L=(ids?C.proyectos.filter(p=>ids.includes(p.id)):C.proyectos);
+  return '<!doctype html><html lang="es"><head><meta charset="utf-8"><title>Contrato | '+esc(C.cliente)+'</title><style>'+DOC_CSS+'</style></head><body>'+
+   L.map((p,i)=>{const d=datos(p),f=S.firma[p.id];return (i?'<div class="pb"></div>':'')+'<div class="hd">'+logo()+'<div style="text-align:right"><b>CONTRATO</b><br><span class="mut">'+esc(p.nombre)+'</span></div></div><h3 class="m-t">ACUERDO DE PROYECTO ENTRE MOODULART Y EL CLIENTE</h3>'+partes(p,d)+clausHtml(p,d)+'<p>Se firma en la ciudad de Panamá, '+(f?'a '+esc(f.fecha):'a los ____ días del mes de ____________ de ______')+'.</p>'+firmasBloque(p,d,f)}).join('')+'</body></html>';
+}
+function totals(){let T=0,A=0;C.proyectos.forEach(p=>{T+=p.total||0;(p.pays||[]).forEach(y=>{if(y.ok)A+=y.amt})});return {T,A,D:Math.round((T-A)*100)/100}}
+function pending(){const L=[];C.proyectos.forEach(p=>{const sig=C.soloSiguiente!==false;let tomado=false;(p.pays||[]).forEach(y=>{if(y.ok)return;if(sig&&tomado)return;tomado=true;L.push({p,y})})});return L}
+function nSdp(){const d=hoy();return 'SDP'+pad2(d.getDate())+pad2(d.getMonth()+1)+String(d.getFullYear()).slice(2)+' | '+C.corto}
+const sinSol=()=>C.proyectos.map(p=>p.sinSolicitud).filter(Boolean)[0]||'';
+function sdpHtml(){
+  if(sinSol())return '<div class="m-sdp"><p style="margin:0">'+esc(sinSol())+'</p></div>';
+  const L=pending(),t=totals(),pide=L.reduce((s,x)=>s+x.y.amt,0);
+  const rows=L.length?L.map((x,i)=>`<tr><td class="c">${i+1}</td><td><b>${esc(x.p.nombre.toUpperCase())}: ${esc(x.y.lab.toUpperCase())}</b>${x.y.det?'<br><span class="mut">'+esc(x.y.det)+'</span>':''}</td><td class="c">1 pago</td><td class="r">B/. ${fm(x.y.amt)}</td></tr>`).join(''):'<tr><td colspan="4">No hay pagos pendientes.</td></tr>';
+  return `<div class="m-sdp"><div class="sdp-top"><div><b>N°: ${esc(nSdp())}</b></div><div>Panamá, ${fechaL(hoy())}</div></div>
+   <p><b>Cliente:</b> ${esc(C.cliente)}<br><b>Proyectos:</b> ${esc(C.proyectos.map(p=>p.nombre).join(' y '))}${C.ubicacion?', '+esc(C.ubicacion):''}</p>
+   <h3 class="sdp-h">SOLICITUD DE PAGO</h3><p class="mut" style="margin-top:-4px;text-align:center">PAGOS CONTRA LA ENTREGA</p>
+   <table class="m-tb"><thead><tr><th>ITEM</th><th>Descripción</th><th>Cantidad</th><th>Total</th></tr></thead><tbody>${rows}
+   <tr class="tt"><td colspan="3">Subtotal</td><td class="r">B/. ${fm(pide)}</td></tr><tr class="tt"><td colspan="3">ITBMS</td><td class="r">B/. 0.00</td></tr>
+   <tr class="tt"><td colspan="3"><b>Total</b></td><td class="r"><b>B/. ${fm(pide)}</b></td></tr></tbody></table>
+   <p><b>Guía de pago:</b> ${L.length?L.map(x=>esc(x.p.nombre)+', '+esc(x.y.lab.toLowerCase())+' por B/. '+fm(x.y.amt)).join('; ')+'. Total de esta solicitud: B/. '+fm(L.reduce((s,x)=>s+x.y.amt,0))+'.':'sin pagos pendientes.'}</p>
+   <p><b>Datos bancarios:</b> ${esc(BANK)}</p><p>Al realizar la transferencia, envía el comprobante para confirmar tu pago y cerrar tus proyectos.</p></div>`;
+}
+function recibos(){
+  const L=[],usados={};
+  C.proyectos.forEach(p=>{let acc=0;(p.pays||[]).forEach(y=>{if(!y.ok)return;acc=Math.round((acc+y.amt)*100)/100;
+    const d=y.fechaIso?new Date(y.fechaIso+'T12:00:00'):hoy();
+    let num='RP'+pad2(d.getDate())+pad2(d.getMonth()+1)+String(d.getFullYear()).slice(2),base=num,n=1;
+    while(usados[num]){n++;num=base+'-'+n}usados[num]=1;
+    L.push({p,y,acc,deu:Math.round((p.total-acc)*100)/100,fecha:y.fecha||fechaL(hoy()),num:num+' | '+C.corto,pct:p.total?Math.round(y.amt/p.total*10000)/100:null})})});
+  return L;
+}
+function recHtml(r){
+  const guia=r.p.pays.map(y=>y.lab+': B/. '+fm(y.amt)+(y.ok?' (recibido)':' (pendiente)')).join('; ');
+  return `<div class="m-sdp"><div class="sdp-top"><div><b>N°: ${esc(r.num)}</b></div><div>Panamá, ${esc(r.fecha)}</div></div>
+   <p><b>Cliente:</b> ${esc(C.cliente)}<br><b>Proyecto:</b> ${esc(r.p.nombre)}${C.ubicacion?', '+esc(C.ubicacion):''}</p>
+   <h3 class="sdp-h">RECIBO DE PAGO</h3><p class="mut" style="margin-top:-4px;text-align:center">${esc(r.y.lab.toUpperCase())} | ${esc(r.p.nombre.toUpperCase())}</p>
+   <table class="m-tb"><thead><tr><th>ITEM</th><th>Descripción</th><th>Cantidad</th><th>Total</th></tr></thead><tbody>
+   <tr><td class="c">1</td><td><b>${esc(r.y.lab.toUpperCase())}</b>${r.p.desc?'<br><span class="mut">'+esc(r.p.desc)+'</span>':''}</td><td class="c">${r.pct!=null?'<b>'+r.pct+'%</b><br>del valor total':'1 pago'}</td><td class="r"><b>B/. ${fm(r.y.amt)}</b></td></tr>
+   <tr class="tt"><td colspan="3">Subtotal</td><td class="r">B/. ${fm(r.p.total)}</td></tr><tr class="tt"><td colspan="3">ITBMS</td><td class="r">B/. 0.00</td></tr>
+   <tr class="tt"><td colspan="3">Total</td><td class="r">B/. ${fm(r.p.total)}</td></tr><tr class="tt"><td colspan="3">Saldo abonado</td><td class="r">B/. ${fm(r.acc)}</td></tr>
+   <tr class="tt"><td colspan="3"><b>Saldo deudor</b></td><td class="r"><b>B/. ${fm(r.deu)}</b></td></tr></tbody></table>
+   <p><b>Guía de pago:</b> ${esc(guia)}.</p><p><b>Pago recibido${r.y.nota?' '+esc(r.y.nota):''} el ${esc(r.fecha)}.</b></p>${r.p.avisoRecibo?'<p>'+esc(r.p.avisoRecibo)+'</p>':''}<p class="mut"><i>Gracias por confiar en Moodulart.</i></p></div>`;
+}
+function reciboDoc(){
+  const L=recibos(),dt=fechaL(hoy()),sol=!sinSol();
+  return '<!doctype html><html lang="es"><head><meta charset="utf-8"><title>Recibo de pago | '+esc(C.cliente)+'</title><style>'+DOC_CSS+'</style></head><body>'+(sol?'<div class="hd">'+logo()+'<div style="text-align:right"><b>SOLICITUD DE PAGO</b><br><span class="mut">'+dt+'</span></div></div>'+sdpHtml().replace(/<h3 class="sdp-h">SOLICITUD DE PAGO<\/h3>/,''):'')+
+   L.map((r,i)=>(i||sol?'<div class="pb"></div>':'')+'<div class="hd">'+logo()+'<div style="text-align:right"><b>RECIBO DE PAGO</b><br><span class="mut">'+esc(r.fecha)+'</span></div></div>'+recHtml(r).replace(/<h3 class="sdp-h">RECIBO DE PAGO<\/h3>/,'')).join('')+'</body></html>';
+}
+function counts(){let d=0,t=0;C.proyectos.forEach(p=>p.items.forEach((x,i)=>{t++;if(isOn(p.id,i))d++}));return [d,t]}
+function actaDoc(){
+  const [d,t]=counts(),dt=fechaL(hoy());
+  const lists=C.proyectos.map(p=>`<h3>${esc(p.nombre)} <span class="mut">· Garantía de ${esc(p.garantia||'[garantía]')}</span></h3><ul>${p.items.map((x,i)=>`<li><span class="bx">${isOn(p.id,i)?'[X]':'[ ]'}</span>${esc(x[0])}${x[1]?'<small>'+esc(x[1])+'</small>':''}</li>`).join('')}</ul>`).join('');
+  const star=S.stars?'★'.repeat(S.stars)+'☆'.repeat(5-S.stars)+' ('+S.stars+' de 5)':'Sin calificar';
+  return `<!doctype html><html lang="es"><head><meta charset="utf-8"><title>Acta de entrega | ${esc(C.cliente)}</title><style>${DOC_CSS}</style></head><body><div class="hd">${logo()}<div style="text-align:right"><b>ACTA DE ENTREGA</b><br><span class="mut">${dt}</span></div></div>
+  <h1>Acta de entrega</h1><p>Cliente: <b>${esc(C.cliente)}</b><br>Proyectos: ${esc(C.proyectos.map(p=>p.nombre).join(' y '))}${C.ubicacion?', '+esc(C.ubicacion):''}</p><p><b>${d} de ${t}</b> trabajos recibidos conforme.</p>${lists}
+  <h2>Observaciones</h2><p>${S.obs.trim()?esc(S.obs).replace(/\n/g,'<br>'):'<span class="mut">Sin observaciones.</span>'}</p><h2>Reseña de la experiencia</h2><p>${star}</p><p>${S.resena.trim()?esc(S.resena).replace(/\n/g,'<br>'):'<span class="mut">Sin comentario.</span>'}</p>
+  <div class="sig"><div>Recibe conforme: ${esc(S.nombre)}<br>Fecha: ${dt}</div><div>Entrega: Moodulart by Carlos Huerta</div></div></body></html>`;
+}
+function doPrint(fn,nota){
+  const f=document.createElement('iframe');f.style.cssText='position:fixed;right:0;bottom:0;width:0;height:0;border:0';f.srcdoc=fn();document.body.appendChild(f);
+  f.onload=()=>{try{f.contentWindow.focus();f.contentWindow.print()}catch(e){if(nota)nota('No pude abrir la impresión aquí. Usa "Descargar copia" y ábrela en tu navegador.')}setTimeout(()=>f.remove(),60000)};
+}
+function doDownload(fn,name,nota){
+  const html=fn();const fb=()=>{try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([html],{type:'text/html'}));a.download=name;document.body.appendChild(a);a.click();a.remove()}catch(e){nota&&nota('No pude descargar la copia desde aquí.')}};
+  try{if(window.claude&&window.claude.use){window.claude.use('downloads').then(dl=>{if(dl)dl.save({filename:name,data:html}).catch(()=>{});else fb()}).catch(fb)}else fb()}catch(e){fb()}
+}
+/* ---------- acta de entrega ---------- */
+function stars(n){let h='';for(let i=1;i<=5;i++)h+=`<button type="button" class="st${i<=n?' on':''}" data-star="${i}" aria-label="${i} de 5 estrellas" aria-pressed="${i<=n}">★</button>`;return h}
+function renderActa(){
+  const R=roots.acta;if(!R)return;const [d,t]=counts();
+  R.innerHTML=`<div class="head"><h1>Acta de entrega</h1><p>${esc(C.cliente)}${C.ubicacion?' · '+esc(C.ubicacion):''} · ${fechaL(hoy())}</p></div>
+  <div class="m-intro">Revisa cada trabajo y marca <b>Recibido</b> cuando lo hayas visto y estés conforme. Lo que dejes sin marcar queda como pendiente para Moodulart.<div class="m-count"><b class="num" id="ac-n">${d} de ${t}</b> recibidos<div class="m-bar"><span id="ac-bar" style="width:${t?d/t*100:0}%"></span></div></div></div>
+  ${C.proyectos.map(p=>`<section class="m-blk"><div class="m-card"><div class="m-ch"><h3>${esc(p.nombre)}</h3><span class="m-sub">Garantía de ${esc(p.garantia||'[garantía]')}</span></div><ul class="m-list">${p.items.map((x,i)=>`<li><label class="m-row"><input type="checkbox" data-p="${p.id}" data-i="${i}" ${isOn(p.id,i)?'checked':''}><span class="m-tx">${esc(x[0])}${x[1]?'<small>'+esc(x[1])+'</small>':''}</span><span class="m-tag">Recibido</span></label></li>`).join('')}</ul></div></section>`).join('')}
+  <section class="m-blk"><h2>Observaciones</h2><textarea id="ac-obs" rows="3" maxlength="800" placeholder="Si algo quedó pendiente o quieres dejar una nota, escríbelo aquí.">${esc(S.obs)}</textarea></section>
+  <section class="m-blk"><h2>Tu experiencia con Moodulart</h2><p class="m-mut" style="margin:0 0 8px">Tu reseña nos ayuda a mejorar y a que otras familias confíen en nosotros.</p><div class="m-stars" id="ac-stars" role="group" aria-label="Calificación">${stars(S.stars)}</div><textarea id="ac-res" rows="4" maxlength="1200" placeholder="Cuéntanos cómo fue tu experiencia: el trato, la calidad, los tiempos.">${esc(S.resena)}</textarea></section>
+  <section class="m-blk"><h2>Recibo conforme</h2><label class="m-l">Nombre de quien recibe<input id="ac-nom" type="text" maxlength="80" value="${esc(S.nombre)}"></label><p class="m-mut" style="margin:6px 0 0">Al imprimir o guardar el PDF, este nombre y la fecha de hoy quedan como constancia de recepción.</p></section>
+  <section class="m-blk m-act"><button type="button" class="pri" data-act="imp">Imprimir o guardar PDF</button><button type="button" data-act="dl">Descargar copia</button><span class="m-note" role="status"></span></section>`;
+}
+/* ---------- recibo de pago (con la solicitud por pagar arriba) ---------- */
+function renderRecibo(){
+  const R=roots.recibo;if(!R)return;const L=recibos();
+  R.innerHTML=`<div class="head"><h1>Recibo de pago</h1><p>${esc(C.cliente)}${C.ubicacion?' · '+esc(C.ubicacion):''}</p></div>
+  <p class="m-mut" style="margin:14px 0 0">Primero ves lo que falta por pagar. Tus pagos ya recibidos están abajo: toca la flecha de cada uno para abrir su recibo y guardarlo o imprimirlo en PDF.</p>
+  <section class="m-blk"><h2>Pagos por realizar</h2>${sdpHtml()}</section>
+  <h2 style="margin-top:26px">Pagos ya recibidos</h2>
+  ${L.length?L.map(r=>`<section class="m-blk" style="margin-top:10px"><details class="m-d"><summary><span class="m-s"><b>${esc(r.num)}</b> · ${esc(r.p.nombre)}</span><span class="m-m">B/. ${fm(r.y.amt)} · ${esc(r.fecha)} · Pagado</span></summary>${recHtml(r)}</details></section>`).join(''):'<section class="m-blk"><div class="m-sdp">Todavía no hay pagos confirmados.</div></section>'}
+  <section class="m-blk m-act"><button type="button" class="pri" data-act="imp">Imprimir o guardar PDF</button><button type="button" data-act="dl">Descargar copia</button><span class="m-note" role="status"></span></section>`;
+}
+/* ---------- eventos ---------- */
+function note(root,t){const e=root.querySelector('.m-note');if(e)e.textContent=t}
+function wire(){
+  roots.acta&&roots.acta.addEventListener('change',e=>{const t=e.target;if(t.matches('input[type=checkbox][data-p]')){const p=t.dataset.p,i=t.dataset.i;S.chk[p]=S.chk[p]||{};S.chk[p][i]=t.checked;save();const [d,n]=counts();roots.acta.querySelector('#ac-n').textContent=d+' de '+n;roots.acta.querySelector('#ac-bar').style.width=(n?d/n*100:0)+'%'}});
+  roots.acta&&roots.acta.addEventListener('input',e=>{const t=e.target;if(t.id==='ac-obs')S.obs=t.value;else if(t.id==='ac-res')S.resena=t.value;else if(t.id==='ac-nom')S.nombre=t.value;else return;save()});
+  roots.acta&&roots.acta.addEventListener('click',e=>{
+    const s=e.target.closest('[data-star]');if(s){const n=+s.dataset.star;S.stars=S.stars===n?0:n;save();roots.acta.querySelector('#ac-stars').innerHTML=stars(S.stars);return}
+    const b=e.target.closest('button[data-act]');if(!b)return;const nt=m=>note(roots.acta,m);
+    if(b.dataset.act==='imp')doPrint(actaDoc,nt);else if(b.dataset.act==='dl')doDownload(actaDoc,'Acta de entrega | '+C.corto+'.html',nt)});
+  roots.recibo&&roots.recibo.addEventListener('click',e=>{const b=e.target.closest('button[data-act]');if(!b)return;const nt=m=>note(roots.recibo,m);
+    if(b.dataset.act==='imp')doPrint(reciboDoc,nt);else if(b.dataset.act==='dl')doDownload(reciboDoc,'Recibo de pago | '+C.corto+'.html',nt)});
+  if(roots.contrato){
+    const R=roots.contrato;
+    R.addEventListener('input',e=>{const t=e.target,sec=t.closest('[data-p]');if(!sec||!t.dataset.f)return;const k=camp(sec.dataset.p);if(t.type==='checkbox')k[t.dataset.f]=t.checked;else if(t.type==='radio')k[t.dataset.f]=t.value;else k[t.dataset.f]=t.value;save()});
+    R.addEventListener('click',e=>{const b=e.target.closest('button[data-act]');if(!b)return;const id=b.dataset.p,nt=m=>{const x=R.querySelector('#cn-'+id);if(x)x.textContent=m};
+      if(b.dataset.act==='limpiar'){const cv=R.querySelector('canvas[data-pad="'+id+'"]');cv.getContext('2d').clearRect(0,0,cv.width,cv.height);pads.get(cv).any=false}
+      else if(b.dataset.act==='firmar')firmar(id);
+      else if(b.dataset.act==='imp')doPrint(()=>contratoDoc([id]),nt);
+      else if(b.dataset.act==='dl')doDownload(()=>contratoDoc([id]),'Contrato | '+C.corto+' | '+P(id).nombre+'.html',nt)});
+  }
+}
+function init(cfg,r){C=cfg;roots=r;load();renderContrato();renderActa();renderRecibo();wire()}
+function setPays(id,pays){const p=P(id);if(!p)return;p.pays=pays;renderRecibo()}
+return {init,setPays};
+})();
+
+</script>
+<script type="text/plain" id="tpl-app">
+const DATA = window.__DATOS__;
+/* DATA = {cliente, actualizado:'YYYY-MM-DD', inicio?, total?, pagos?, steps:{"1":{done,due,doneAt}, ... "26":{...}}} */
+const MES=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
+const DAY=864e5;
+const NAMES0=[null,
+ 'Aprobación confirmada y visita de medidas agendada','Visita para reconfirmar medidas en sitio','Medidas confirmadas y registradas',
+ 'Presentación con detalles y colores','Firma de la presentación y del contrato','Abono inicial del 60%',
+ 'Compra de materiales','Llegada de materiales a Moodulart','Transporte de materiales al taller',
+ 'Corte, canteo y ensamblaje en el taller','Módulos armados en el taller','Control de calidad en el taller',
+ 'Aprobación de los muebles y embalaje','Aviso de aprobación con fotos y solicitud de permisos del edificio','Pago del 30%',
+ 'Inspección de la obra','Permisos de la obra confirmados','Entrega de los módulos en la obra',
+ 'Montaje terminado en la obra','Inspección final de Moodulart','Aviso del recorrido de entrega',
+ 'Recorrido de entrega y firma del documento de entrega','Pago final del 10%','Cierre del proyecto',
+ 'Seguimiento post venta contigo','Registro de garantías o reclamos'];
+const PH0=[
+ {n:'Aprobación y medidas',a:1,b:3},{n:'Diseño y contrato',a:4,b:6},{n:'Compra de materiales',a:7,b:8},
+ {n:'Producción en taller',a:9,b:13},{n:'Control de calidad y pago',a:14,b:15},{n:'Preparación de la obra',a:16,b:17},
+ {n:'Instalación',a:18,b:19},{n:'Entrega y cierre',a:20,b:24},{n:'Post venta y garantía',a:25,b:26}];
+const KEY0=[{n:8,t:'Llegan los materiales'},{n:11,t:'Módulos armados en taller'},{n:18,t:'Entrega de módulos en tu obra'},{n:19,t:'Montaje terminado'},{n:22,t:'Recorrido de entrega'}];
+const PAY0=[{n:6,p:'60%',w:'Abono inicial',f:.6},{n:15,p:'30%',w:'Muebles aprobados',f:.3},{n:23,p:'10%',w:'Entrega final',f:.1}];
+const PR=DATA.proceso||{};
+const NAMES=PR.nombres?[null].concat(PR.nombres):NAMES0;
+const PH=PR.fases||PH0, KEY=PR.clave||KEY0, PAY=PR.pagos||PAY0;
+const PAYTXT=PR.pagosTexto||'60% al iniciar, 30% al aprobar los muebles, 10% al entregar';
+const ENTREGA=PR.entrega||[22,19];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const pd=s=>{if(!s)return null;const a=s.split('-').map(Number);return Date.UTC(a[0],a[1]-1,a[2])};
+const fmt=t=>{const x=new Date(t);return x.getUTCDate()+' '+MES[x.getUTCMonth()]+(x.getUTCFullYear()!==new Date().getFullYear()?' '+x.getUTCFullYear():'')};
+const money=n=>(DATA.moneda||'$')+' '+n.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g,',');
+const todayT=(()=>{const n=new Date();return Date.UTC(n.getFullYear(),n.getMonth(),n.getDate())})();
+const S=n=>DATA.steps[n]||{done:false,due:null,doneAt:null};
+const done=n=>!!S(n).done;
+
+/* avance: los pasos 1 a 24 son la obra; 25 y 26 son el acompañamiento posterior */
+const OBRA=PR.obra||24;
+let nDone=0;for(let i=1;i<=OBRA;i++)if(done(i))nDone++;
+const pct=Math.round(nDone/OBRA*100);
+const nextStep=(()=>{for(let i=1;i<NAMES.length;i++)if(!done(i))return i;return null})();
+const curPh=nextStep?PH.findIndex(p=>nextStep>=p.a&&nextStep<=p.b):-1;
+const allDone=nextStep===null;
+const entregaT=ENTREGA.map(n=>pd(S(n).due)).find(x=>x)||null;
+const dated=KEY.map(k=>pd(S(k.n).due)).filter(x=>x);
+const startT=pd(DATA.inicio)||(dated.length?Math.min(...dated):null);
+
+function ring(){
+  const r=62,c=2*Math.PI*r,off=c*(1-pct/100);
+  $('ring').setAttribute('aria-label','Avance del proyecto: '+pct+' por ciento');
+  $('ring').innerHTML=`<svg width="148" height="148" viewBox="0 0 148 148" aria-hidden="true">
+    <circle cx="74" cy="74" r="${r}" fill="none" stroke="var(--track)" stroke-width="12"/>
+    <circle cx="74" cy="74" r="${r}" fill="none" stroke="var(--done)" stroke-width="12" stroke-linecap="round" stroke-dasharray="${c.toFixed(1)}" stroke-dashoffset="${off.toFixed(1)}" transform="rotate(-90 74 74)"/></svg>
+    <div class="pct"><b class="num">${pct}%</b><span>de avance</span></div>`;
+}
+function facts(){
+  const etapa=allDone?'Proyecto completado':(curPh>=0?(curPh+1)+' de '+PH.length+' · '+PH[curPh].n:'');
+  let ent='Por definir',sub='';
+  if(entregaT){ent=fmt(entregaT);const d=Math.round((entregaT-todayT)/DAY);sub=d>0?`faltan ${d} ${d===1?'día':'días'}`:(d===0?'es hoy':'')}
+  $('facts').innerHTML=`
+   <div class="fact"><div class="k">Etapa actual</div><div class="v">${esc(etapa)}</div></div>
+   <div class="fact"><div class="k">Pasos completados</div><div class="v num">${nDone} de ${OBRA} <small>de la obra</small></div></div>
+   <div class="fact"><div class="k">Entrega estimada</div><div class="v num">${ent} <small>${sub}</small></div></div>`;
+}
+function next(){
+  if(allDone){$('next').innerHTML='<div><b>Todo listo.</b> Tu proyecto está completo. Si necesitas algo de garantía o seguimiento, escríbenos.</div>';return}
+  const due=pd(S(nextStep).due);
+  let when='Fecha por definir';
+  if(due){const d=Math.round((due-todayT)/DAY);when=(d<0?'Estaba prevista para el ':'Prevista para el ')+fmt(due)}
+  $('next').innerHTML=`<span class="tag">Ahora</span><div><div style="font-weight:500">${esc(NAMES[nextStep])}</div><div style="color:var(--muted);font-size:13.5px;margin-top:2px">${when}</div></div>`;
+}
+function phases(){
+  $('phases').style.setProperty('--np',PH.length);$('phsub').textContent=PH.length+' etapas, de la aprobación a la garantía';
+  $('phases').innerHTML=PH.map((p,i)=>{
+    const tot=p.b-p.a+1;let d=0;for(let k=p.a;k<=p.b;k++)if(done(k))d++;
+    const cls=(i===curPh?'now ':'')+(d>0||i===curPh?'on':'');
+    return `<div class="ph ${cls}"><div class="nm">${esc(p.n)}</div><div class="ct num">${d} de ${tot}</div><div class="bar"><i style="width:${d/tot*100}%"></i></div></div>`}).join('');
+}
+function time(){
+  const rows=KEY.map(k=>{const s=S(k.n),t=pd(s.due);let chip;
+    if(done(k.n))chip='<span class="chip done"><i></i>Listo</span>';
+    else if(t&&t<todayT)chip='<span class="chip late"><i></i>Fecha en ajuste</span>';
+    else if(k.n===nextStep)chip='<span class="chip now"><i></i>En curso</span>';
+    else chip='<span class="chip"><i></i>Próximo</span>';
+    const dt=t?`<div class="dt num">${fmt(t)}</div>`:'<div class="dt none">Por definir</div>';
+    return `<div class="dr">${dt}<div class="lb">${esc(k.t)}</div>${chip}</div>`}).join('');
+  let head='';
+  if(startT&&entregaT&&entregaT>startT){
+    const span=entregaT-startT,pos=t=>Math.max(0,Math.min(100,(t-startT)/span*100));
+    const el=pos(todayT);
+    const marks=KEY.map(k=>pd(S(k.n).due)?{t:pd(S(k.n).due),d:done(k.n)}:null).filter(Boolean)
+      .map(m=>`<i class="mk ${m.d?'d':''}" style="left:${pos(m.t)}%"></i>`).join('');
+    const total=Math.round(span/DAY),used=Math.max(0,Math.min(total,Math.round((todayT-startT)/DAY)));
+    head=`<div class="time-top"><span class="num">Día ${used} de ${total}</span><span>${todayT>entregaT?'Pasó la fecha estimada de entrega':'Faltan '+Math.max(0,total-used)+' días'}</span></div>
+      <div class="tl" role="img" aria-label="Línea de tiempo del proyecto"><div class="fill" style="width:${el}%"></div>${marks}<div class="today" style="left:${el}%"><em>Hoy</em></div></div>
+      <div class="tl-ends num"><span>${fmt(startT)}</span><span>${fmt(entregaT)}</span></div>`;
+    $('tsub').textContent='Del inicio a la entrega estimada';
+  }else $('tsub').textContent='Las fechas se publican a medida que se confirman';
+  $('time').innerHTML=head+`<div class="dates" ${head?'':'style="margin-top:0;border-top:0"'}>${rows}</div>`;
+}
+function pays(){
+  if(!DATA.pagos)return;
+  $('paysub').textContent=PAYTXT;
+  $('paysec').hidden=false;
+  $('pays').innerHTML=PAY.map(p=>{const ok=done(p.n);
+    const amt=DATA.total?`<div class="amt num">${money(DATA.total*p.f)}</div>`:'';
+    return `<div class="pay panel"><div class="p num">${p.p}</div><div class="w">${esc(p.w)}</div>${amt}<span class="chip ${ok?'done':''}"><i></i>${ok?'Recibido':'Pendiente'}</span></div>`}).join('');
+}
+function detail(){
+  $('detail').innerHTML=PH.map((p,i)=>{
+    const tot=p.b-p.a+1;let d=0;for(let k=p.a;k<=p.b;k++)if(done(k))d++;
+    const li=[];for(let k=p.a;k<=p.b;k++){const s=S(k),t=pd(s.due),dn=pd(s.doneAt);
+      const cls=done(k)?'d':(k===nextStep?'n':'p');
+      const when=done(k)?(dn?'Listo el '+fmt(dn):'Listo'):(t?fmt(t):'');
+      li.push(`<li class="${cls}"><span class="ck"></span><span>${esc(NAMES[k])}</span><span class="when num">${when}</span></li>`)}
+    return `<details ${i===curPh?'open':''}><summary><span class="l">${i+1}. ${esc(p.n)}</span><span class="r num">${d} de ${tot}</span></summary><ul class="st">${li.join('')}</ul></details>`}).join('');
+}
+(function boot(){
+  $('proj').textContent=DATA.cliente;
+  ring();facts();next();phases();time();pays();detail();
+  const a=pd(DATA.actualizado);$('stamp').textContent=a?'Última actualización: '+fmt(a):'';
+})();
+
+/* ===== Pestañas y módulos fijos (contrato, acta, recibo) ===== */
+(function modulos(){
+  const M=DATA.modulos||{};
+  const MESL=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+  const largo=t=>{const x=new Date(t);return x.getUTCDate()+' de '+MESL[x.getUTCMonth()]+' de '+x.getUTCFullYear()};
+  const corto=M.corto||String(DATA.cliente).split('|').pop().trim();
+  const total=DATA.total||0;
+  const pays=DATA.pagos?PAY.map((p,i)=>{const dn=pd(S(p.n).doneAt);
+    return {lab:(i===0?'Abono del ':(i===PAY.length-1?'Pago final del ':'Pago del '))+p.p,amt:Math.round(total*p.f*100)/100,ok:done(p.n),det:p.w,fecha:dn?largo(dn):'',fechaIso:S(p.n).doneAt||'',nota:(M.notasPago||[])[i]||''}}):[];
+  const cfg={slug:M.slug||corto.toLowerCase().replace(/[^a-z0-9]+/g,'-'),corto:corto,cliente:M.cliente||corto,ubicacion:M.ubicacion||'',
+    proyectos:[{id:'p1',nombre:DATA.cliente,garantia:M.garantia||'',items:M.entregables||[['Trabajo terminado según la cotización aprobada'],['Montaje terminado y espacio limpio']],total:total,desc:M.descripcion||'',pays:pays,avisoRecibo:M.avisoRecibo||'',sinSolicitud:M.sinSolicitud||'',contrato:M.contrato||{}}]};
+  Modulos.init(cfg,{contrato:$('m-con'),acta:$('m-act'),recibo:$('m-rec')});
+  const tabs=document.querySelectorAll('.mtabs button');
+  tabs.forEach(b=>b.addEventListener('click',()=>{tabs.forEach(x=>x.setAttribute('aria-selected',x===b?'true':'false'));
+    ['seg','con','act','rec'].forEach(k=>{$('p-'+k).hidden=k!==b.dataset.t});window.scrollTo(0,0)}));
+})();
+</script>
+
+<div id="espera" style="position:fixed;inset:0;z-index:99;background:#fff;display:flex;align-items:center;justify-content:center;padding:32px;text-align:center;font:500 15px Montserrat,system-ui,sans-serif;color:#14161A">Abriendo tu proyecto…</div>
+<script>
+(function () {
+  var SERVIDOR = 'https://script.google.com/macros/s/AKfycbzhF6E1qx22FSrD4MIl_42vgy80tse0Pa0QHMeLekkzrz-8ovcCXICABpcLUkedEaBK/exec';
+  var espera = document.getElementById('espera');
+  function correr(id) { var s = document.createElement('script'); s.textContent = document.getElementById(id).textContent; document.body.appendChild(s); }
+  function arrancar(d) { window.__DATOS__ = d; correr('tpl-mod'); correr('tpl-app'); document.title = 'Panel cliente | ' + d.cliente; espera.remove(); }
+  if (window.__PRUEBA__) return arrancar(window.__PRUEBA__);
+  var llave = (new URLSearchParams(location.search).get('c') || '').replace(/[^A-Za-z0-9]/g, '').substring(0, 60);
+  var inactivo = 'Este enlace no está activo. Escríbenos y te enviamos el correcto.';
+  if (!llave) { espera.textContent = inactivo; return; }
+  fetch(SERVIDOR, { method: 'POST', credentials: 'omit', redirect: 'follow', referrerPolicy: 'no-referrer',
+    headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ fn: 'apiCliente', args: [llave] }) })
+    .then(function (x) { return x.json(); })
+    .then(function (j) { if (!j.listo) throw new Error(); if (!j.r.ok) { espera.textContent = inactivo; return; } arrancar(j.r.panel); })
+    .catch(function () { espera.textContent = 'No pudimos abrir tu proyecto. Revisa tu conexión e inténtalo de nuevo.'; });
+})();
+</script>
+</body>
+</html>
