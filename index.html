@@ -332,6 +332,7 @@
         <select id="s-vista"><option value="todo">Administración (todo)</option><option value="dueno">Dueño</option><option value="instalador">Instalador</option></select>
       </div>
       <button class="nav-item oculto" id="b-accesos" type="button">Usuarios y contraseñas</button>
+      <button class="nav-item sec oculto" id="b-rapido" type="button">Activar modo rápido</button>
       <button class="nav-item sec" id="b-cambiar" type="button">Cambiar clave</button>
       <button class="nav-item sec" id="b-salir" type="button">Salir</button>
     </div>
@@ -373,6 +374,7 @@
 
 <div id="velo" class="velo oculto" role="dialog" aria-modal="true"><div class="modal" id="modal"></div></div>
 
+<script src="directo.js?v=1"></script>
 <script>
 (function () {
   var $ = function (id) { return document.getElementById(id); };
@@ -391,8 +393,28 @@
     PANEL_CLIENTE = (q.get('c') || '').replace(/[^A-Za-z0-9]/g, '').substring(0, 60);
     MODULO_INICIAL = (q.get('m') || '').toLowerCase().replace(/[^a-z0-9-]/g, '').substring(0, 30);
   }
+  // Modo rapido: con la puerta propia y la sesion de Google de la misma persona, el tablero y los proyectos se leen directo
+  // de las hojas (sin pasar por Apps Script). Todo lo demas, y cualquier falla, sigue por el servidor de siempre.
+  var LECTURAS = { apiTablero: 1, apiProyecto: 1 };
+  function rapido() { return !EN_GOOGLE && typeof Directo !== 'undefined' && Directo.activo() && !!perfil && Directo.quien().usuario === perfil.usuario; }
+  // La lista de personas (para asignar responsables) solo la entrega el servidor: se guarda y se reusa hasta que cambien los usuarios.
+  var personasCache = null;
+  try { personasCache = JSON.parse(localStorage.getItem('mdl-personas') || 'null'); } catch (e) {}
+  function guardarPersonas(l) { personasCache = l; try { if (l) localStorage.setItem('mdl-personas', JSON.stringify(l)); else localStorage.removeItem('mdl-personas'); } catch (e) {} }
   function api(fn) {
     var args = Array.prototype.slice.call(arguments, 1);
+    if (LECTURAS[fn] && rapido() && (!perfil.esAdmin || personasCache)) {
+      var directo = fn === 'apiTablero' ? Directo.tablero(true) : Directo.proyecto(args[1]);
+      return directo.then(function (r) { if (r && r.ok && perfil.esAdmin) r.personas = personasCache; return r; })
+        .catch(function () { return servidor(fn, args); });
+    }
+    var r = servidor(fn, args);
+    if (LECTURAS[fn]) return r.then(function (x) { if (x && x.ok && x.personas && x.personas.length) guardarPersonas(x.personas); return x; });
+    if (fn === 'apiCrearUsuario' || fn === 'apiEstado') guardarPersonas(null);
+    if (typeof Directo !== 'undefined') { var inv = function () { Directo.invalidar(); }; r.then(inv, inv); }
+    return r;
+  }
+  function servidor(fn, args) {
     if (EN_GOOGLE) return new Promise(function (ok, mal) {
       google.script.run.withSuccessHandler(ok).withFailureHandler(function (e) { mal(e); })[fn].apply(null, args);
     });
@@ -430,6 +452,19 @@
     });
   });
 
+  /* ---------- modo rapido (inicio de sesion con Google) ---------- */
+  var hayDirecto = !EN_GOOGLE && typeof Directo !== 'undefined';
+  if (hayDirecto) Directo.preparar();
+  function actualizarRapido() { $('b-rapido').classList.toggle('oculto', !hayDirecto || rapido()); }
+  function activarRapido(silencioso) {
+    if (!hayDirecto) return Promise.resolve();
+    return Directo.entrar(silencioso).then(function () {
+      if (perfil && Directo.quien().usuario !== perfil.usuario && !silencioso) aviso('m-proyectos', 'Esa cuenta de Google no es la de tu usuario: sigues con el modo normal.', 'error');
+      actualizarRapido();
+    }, function (e) { if (!silencioso && e && /perfil/.test(e.message)) aviso('m-proyectos', e.message, 'error'); actualizarRapido(); });
+  }
+  $('b-rapido').addEventListener('click', function () { activarRapido(false).then(function () { if (rapido()) refrescarFondo(); }); });
+
   /* ---------- ingreso ---------- */
   $('f-login').addEventListener('submit', function (e) {
     e.preventDefault();
@@ -439,6 +474,7 @@
       if (!r.ok) { aviso('m-login', r.error, 'error'); $('l-clave').value = ''; return; }
       aviso('m-login', ''); $('l-clave').value = '';
       guardarToken(r.token); perfil = r.perfil; autoAbrir = true; entrar();
+      activarRapido(false);   // solo con la clave correcta; sigue dentro de los 5 s del clic, que es lo que el navegador permite para abrir la ventana de Google
     }, function () { b.disabled = false; fallo('m-login')(); });
   });
 
@@ -475,6 +511,7 @@
 
   $('b-salir').addEventListener('click', function () {
     api('apiSalir', token).then(function () {}, function () {});
+    if (hayDirecto) { Directo.salir(); actualizarRapido(); }
     guardarToken(''); perfil = null; menu = []; limpiarCampos(); aviso('m-login', ''); mostrar('v-login');
   });
 
@@ -489,6 +526,7 @@
     $('vista').classList.toggle('oculto', !perfil.esAdmin);
     $('b-accesos').classList.toggle('oculto', !perfil.esAdmin || SIN_CLAVES);
     $('b-cambiar').classList.toggle('oculto', SIN_CLAVES); $('b-salir').classList.toggle('oculto', SIN_CLAVES);
+    actualizarRapido();
     irA('');
   }
   function verSeccion(s) {
@@ -1611,6 +1649,7 @@
 
   /* ---------- arranque ---------- */
   token = leerToken();
+  if (token && !PANEL_CLIENTE && hayDirecto) activarRapido(true);   // si Google ya conoce la sesion, entra solo y sin ventana
   if (PANEL_CLIENTE) {
     abrirCliente();
   } else if (SIN_CLAVES) {
